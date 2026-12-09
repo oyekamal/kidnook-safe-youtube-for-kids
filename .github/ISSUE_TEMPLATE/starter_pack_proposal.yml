@@ -1,0 +1,58 @@
+name: Starter pack proposal
+description: Propose a short list of channels for parents to add in one tap.
+labels: ["starter-pack"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Starter packs are planned for v1.1, not v1.0, so proposals are for later. Every channel must be reviewed by a human before it is included. Please only list channels you have watched. A second reviewer will check the pack. Read the "How to propose a starter pack" section in CONTRIBUTING.md.
+  - type: input
+    id: name
+    attributes:
+      label: Pack name
+      placeholder: Urdu stories, ages 3 to 5
+    validations:
+      required: true
+  - type: dropdown
+    id: age
+    attributes:
+      label: Age range
+      options:
+        - 2 to 4
+        - 3 to 5
+        - 5 to 8
+        - 8 to 12
+        - Other (say below)
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: textarea
+    id: channels
+    attributes:
+      label: Channels
+      description: For each channel give the name, the link, why it suits the age range, and what you watched (several recent and a few older videos).
+      placeholder: |
+        1. Name, link
+           Why it suits: ...
+           What I watched: ...
+    validations:
+      required: true
+  - type: textarea
+    id: warnings
+    attributes:
+      label: Anything a parent should know
+      description: Ads, loud sound, scary scenes, product placement, comments on videos.
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Human review
+      options:
+        - label: I watched enough of every listed channel to be sure it suits the age range.
+          required: true
+        - label: I did not include personal data or channels aimed at identifiable private children.
+          required: true

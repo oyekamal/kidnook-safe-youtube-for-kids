@@ -1,0 +1,46 @@
+name: Translation
+description: Offer to translate or review text in a language.
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Urdu come first. The Urdu in docs/STORE-LISTING.md has not been reviewed by a native speaker, so a review is a good first contribution.
+  - type: input
+    id: language
+    attributes:
+      label: Language and code
+      placeholder: Urdu (ur)
+    validations:
+      required: true
+  - type: dropdown
+    id: task
+    attributes:
+      label: What do you want to do?
+      options:
+        - Review existing text
+        - Start a new language
+        - Fix a mistake
+    validations:
+      required: true
+  - type: dropdown
+    id: fluency
+    attributes:
+      label: How well do you know the language?
+      options:
+        - Native speaker
+        - Fluent
+        - Learning (please ask a fluent speaker to review)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Which text, and what should change? Say if it reads well aloud for a child.
+  - type: checkboxes
+    id: rtl
+    attributes:
+      label: Right-to-left languages
+      options:
+        - label: This language is written right to left and the layout needs checking.

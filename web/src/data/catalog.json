@@ -1,0 +1,3078 @@
+{
+ "version": 1,
+ "updated": "2026-12-07",
+ "categories": [
+  {
+   "id": "science-nature",
+   "label": "Science & nature",
+   "labelUr": "سائنس اور قدرت",
+   "emoji": "🔬"
+  },
+  {
+   "id": "maths",
+   "label": "Maths",
+   "labelUr": "ریاضی",
+   "emoji": "➗"
+  },
+  {
+   "id": "reading-phonics",
+   "label": "Reading & phonics",
+   "labelUr": "پڑھنا اور آوازیں",
+   "emoji": "🔤"
+  },
+  {
+   "id": "english-language",
+   "label": "English language",
+   "labelUr": "انگریزی زبان",
+   "emoji": "🗣️"
+  },
+  {
+   "id": "urdu",
+   "label": "Urdu",
+   "labelUr": "اردو",
+   "emoji": "📖"
+  },
+  {
+   "id": "stories-read-aloud",
+   "label": "Stories read aloud",
+   "labelUr": "کہانیاں سنیں",
+   "emoji": "📚"
+  },
+  {
+   "id": "art-making",
+   "label": "Art & making",
+   "labelUr": "فن اور دستکاری",
+   "emoji": "🎨"
+  },
+  {
+   "id": "music-movement",
+   "label": "Music & movement",
+   "labelUr": "موسیقی اور حرکت",
+   "emoji": "🎵"
+  },
+  {
+   "id": "history-world",
+   "label": "History & the world",
+   "labelUr": "تاریخ اور دنیا",
+   "emoji": "🌍"
+  },
+  {
+   "id": "coding-tech",
+   "label": "Coding & tech",
+   "labelUr": "کوڈنگ اور ٹیکنالوجی",
+   "emoji": "💻"
+  },
+  {
+   "id": "life-skills-feelings",
+   "label": "Life skills & feelings",
+   "labelUr": "زندگی کی مہارتیں اور جذبات",
+   "emoji": "💛"
+  },
+  {
+   "id": "yoga-calm",
+   "label": "Yoga & calm",
+   "labelUr": "یوگا اور سکون",
+   "emoji": "🧘"
+  }
+ ],
+ "channels": [
+  {
+   "name": "Be Smart",
+   "handle": "@besmart",
+   "url": "https://www.youtube.com/@besmart",
+   "categories": [
+    "science-nature"
+   ],
+   "ages": [
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Formerly It's Okay To Be Smart: host Joe Hanson explains everyday science (wind, bees, light) with PBS Digital Studios roots.",
+   "caution": "Older-kid tone and pace; some episodes target teens, preview first.",
+   "videos": [
+    {
+     "id": "xCLwbqmacck",
+     "title": "Why Does the Wind Blow?",
+     "short": false,
+     "author": "Be Smart"
+    },
+    {
+     "id": "nZlEjDLJCmg",
+     "title": "How Do Bees Make Honey?",
+     "short": false,
+     "author": "Be Smart"
+    },
+    {
+     "id": "ak7GB74Qlug",
+     "title": "How Did We Figure Out What Light Is?",
+     "short": false,
+     "author": "Be Smart"
+    },
+    {
+     "id": "0TjRjqVNAYE",
+     "title": "Who Shares Your Birthday?",
+     "short": false,
+     "author": "Be Smart"
+    }
+   ]
+  },
+  {
+   "name": "CBBC (Operation Ouch)",
+   "handle": "@cbbc",
+   "url": "https://www.youtube.com/@cbbc",
+   "categories": [
+    "science-nature"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "BBC children's channel; selected Operation Ouch clips where identical twin doctors Chris and Xand explain the human body.",
+   "caution": "General CBBC channel, only Operation Ouch clips chosen; medical content (blood, hospitals), some mild gross-out humour.",
+   "videos": [
+    {
+     "id": "CDSc43Kdarg",
+     "title": "Dr Chris and Dr Xand watch Operation Ouch - CBBC",
+     "short": false,
+     "author": "CBBC"
+    },
+    {
+     "id": "HnTLRxfZ0eQ",
+     "title": "Dr. Chris and Dr. Xand answer your questions - CBBC",
+     "short": false,
+     "author": "CBBC"
+    },
+    {
+     "id": "YygvimEsYcA",
+     "title": "Dr Xand goes diving!🤿 | Operation Ouch! | CBBC",
+     "short": false,
+     "author": "CBBC"
+    },
+    {
+     "id": "gTAGzS8nZXg",
+     "title": "Allergy Clinic 🤧 | Operation Ouch! | CBBC",
+     "short": false,
+     "author": "CBBC"
+    },
+    {
+     "id": "FSTWk-X7oOs",
+     "title": "Snake vs Human Body Temperature 🐍 | Operation Ouch! | CBBC",
+     "short": false,
+     "author": "CBBC"
+    }
+   ]
+  },
+  {
+   "name": "Crash Course Kids",
+   "handle": "@crashcoursekids",
+   "url": "https://www.youtube.com/@crashcoursekids",
+   "categories": [
+    "science-nature"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Crash Course spin-off for grades 3-5; standards-matched earth, life, physical and space science episodes with a clear host.",
+   "caution": "Fairly quick delivery; US grade standards.",
+   "videos": [
+    {
+     "id": "z9TIlM96lT8",
+     "title": "Gotta Eat! - Crash Course Kids 1.1",
+     "short": false,
+     "author": "Crash Course Kids"
+    },
+    {
+     "id": "8LfD_EKze2M",
+     "title": "Resources: Welcome to the Neighborhood - Crash Course Kids #2.1",
+     "short": false,
+     "author": "Crash Course Kids"
+    },
+    {
+     "id": "b25g4nZTHvM",
+     "title": "Seasons and the Sun: Crash Course Kids 11.1",
+     "short": false,
+     "author": "Crash Course Kids"
+    },
+    {
+     "id": "dN2VDcmuTl4",
+     "title": "The Science of Lunch: Crash Course Kids #15.2",
+     "short": false,
+     "author": "Crash Course Kids"
+    },
+    {
+     "id": "U9TYRSf3xiQ",
+     "title": "Spaced Out: Crash Course Kids #25.1",
+     "short": false,
+     "author": "Crash Course Kids"
+    },
+    {
+     "id": "JcxTM7knO80",
+     "title": "Welcome to Crash Course Kids!",
+     "short": false,
+     "author": "Crash Course Kids"
+    }
+   ]
+  },
+  {
+   "name": "FreeSchool",
+   "handle": "@freeschool",
+   "url": "https://www.youtube.com/@freeschool",
+   "categories": [
+    "science-nature",
+    "history-world"
+   ],
+   "ages": [
+    "3-5",
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Calm narrated lessons on animals, oceans and the solar system, from a small education channel that also covers art, music and literature.",
+   "caution": "Independent channel; older uploads (2015-2016).",
+   "videos": [
+    {
+     "id": "tfWMwG6aYzQ",
+     "title": "All About Sharks for Children: Animal Videos for Kids - FreeSchool",
+     "short": false,
+     "author": "Free School"
+    },
+    {
+     "id": "Qd6nLM2QlWw",
+     "title": "Exploring Our Solar System: Planets and Space for Kids - FreeSchool",
+     "short": false,
+     "author": "Free School"
+    },
+    {
+     "id": "J2BKd5e15Jc",
+     "title": "Exploring the Coral Reef: Learn about Oceans for Kids - FreeSchool",
+     "short": false,
+     "author": "Free School"
+    },
+    {
+     "id": "e-x74MFiWkg",
+     "title": "History of the Roman Colosseum for Kids: All About the Colosseum for Children - FreeSchool",
+     "short": false,
+     "author": "Free School"
+    },
+    {
+     "id": "Xtc0LQuA3z4",
+     "title": "The Pyramids of Egypt and the Giza Plateau: Ancient Egyptian History for Kids - FreeSchool",
+     "short": false,
+     "author": "Free School"
+    },
+    {
+     "id": "tsMWYzvsqHk",
+     "title": "Exploring Egyptian Civilization for Kids: Ancient Egyptian Culture Documentary - FreeSchool",
+     "short": false,
+     "author": "Free School"
+    }
+   ]
+  },
+  {
+   "name": "Kainaat Kids",
+   "handle": "@KainaatKids",
+   "url": "https://www.youtube.com/@KainaatKids",
+   "categories": [
+    "science-nature",
+    "urdu"
+   ],
+   "ages": [
+    "9-12"
+   ],
+   "languages": [
+    "ur",
+    "en"
+   ],
+   "why": "Urdu astronomy videos for ages 10-16 from Kainaat Studios, supported by the IAU Office of Astronomy for Development.",
+   "caution": "Looks inactive (uploads a few years old); older-kid level.",
+   "videos": [
+    {
+     "id": "0StpPyC6oJY",
+     "title": "[Urdu]  What do we see in the Night Sky? | Kainaat Kids",
+     "short": false,
+     "author": "Kainaat Kids"
+    },
+    {
+     "id": "iLFlf7GWlGM",
+     "title": "[Urdu] Milky Way Galaxy | Kainaat Kids",
+     "short": false,
+     "author": "Kainaat Kids"
+    },
+    {
+     "id": "Xbv8rIBPtVE",
+     "title": "What are eclipses? | Kainaat Kids | [Urdu/Hindi]",
+     "short": false,
+     "author": "Kainaat Kids"
+    },
+    {
+     "id": "a8YAezLVqeY",
+     "title": "[Urdu] The Life and Death of Stars Like Our Sun | Kainaat Kids",
+     "short": false,
+     "author": "Kainaat Kids"
+    },
+    {
+     "id": "8qRqvnt70pA",
+     "title": "Where do comets come from? | Kainaat Kids | [Urdu/Hindi]",
+     "short": false,
+     "author": "Kainaat Kids"
+    },
+    {
+     "id": "OH1ZvGJH144",
+     "title": "What are Saturn's rings made up of? | Kainaat Kids | [Urdu/Hindi]",
+     "short": false,
+     "author": "Kainaat Kids"
+    }
+   ]
+  },
+  {
+   "name": "Mystery Science (Mystery Doug)",
+   "handle": "@MysterySci",
+   "url": "https://www.youtube.com/@MysterySci",
+   "categories": [
+    "science-nature"
+   ],
+   "ages": [
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Official Mystery Science channel; five-minute Mystery Doug mini-lessons that answer a child's question, from an elementary science curriculum company.",
+   "caution": "Channel only posts mini-lessons; full units are paid on their site.",
+   "videos": [
+    {
+     "id": "AKjxYkRlbks",
+     "title": "Mystery Doug - New 5-minute videos for your students",
+     "short": false,
+     "author": "Mystery Science"
+    },
+    {
+     "id": "6lHsiIr9ne0",
+     "title": "Why does this rock look like a sponge",
+     "short": false,
+     "author": "Mystery Science"
+    },
+    {
+     "id": "qB-ZGUH8zPs",
+     "title": "How do you make a Mystery Doug video?",
+     "short": false,
+     "author": "Mystery Science"
+    }
+   ]
+  },
+  {
+   "name": "Nat Geo Kids",
+   "handle": "@natgeokids",
+   "url": "https://www.youtube.com/@natgeokids",
+   "categories": [
+    "science-nature",
+    "history-world"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Official National Geographic Kids channel: animal facts, Whoa Factor and Mission Animal Rescue.",
+   "caution": "Some uploads are hour-long compilations; mix of fast editing.",
+   "videos": [
+    {
+     "id": "cJghbzC4dAA",
+     "title": "How Do Animals Talk Without Words? 🙊🐜 Animal Facts for Kids | Nat Geo Kids",
+     "short": false,
+     "author": "Nat Geo Kids"
+    },
+    {
+     "id": "WY-Ozrq29VY",
+     "title": "Every Whoa Factor Episode 🦁🐘🦓 | Fun Animal Facts Compilation | Nat Geo Kids",
+     "short": false,
+     "author": "Nat Geo Kids"
+    },
+    {
+     "id": "0ZVAZLQCkto",
+     "title": "Fun facts about animal teeth! 🦷",
+     "short": false,
+     "author": "Nat Geo Kids"
+    },
+    {
+     "id": "YRUsmhSmnxE",
+     "title": "Take the Polar Bear Plunge! 🐻‍❄️ | Mission Animal Rescue | Nat Geo Kids",
+     "short": false,
+     "author": "Nat Geo Kids"
+    },
+    {
+     "id": "mLZrqBYVp1Q",
+     "title": "Welcome to the National Geographic Kids Channel!",
+     "short": false,
+     "author": "Nat Geo Kids"
+    },
+    {
+     "id": "p2AasTFnaoA",
+     "title": "Surprising Snake Facts 😲🐍 | Snake City | Nat Geo Kids",
+     "short": true,
+     "author": "Nat Geo Kids"
+    }
+   ]
+  },
+  {
+   "name": "SciShow Kids",
+   "handle": "@SciShowKids",
+   "url": "https://www.youtube.com/@SciShowKids",
+   "categories": [
+    "science-nature"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Made by SciShow with host Jessi and puppet Squeaks; short episodes on animals, space, body, weather and experiments, many matched to NGSS.",
+   "caution": "Some compilations are long; US-centric.",
+   "videos": [
+    {
+     "id": "RvRU_4XWPlw",
+     "title": "Solving Problems Around the Fort! | SciShow Kids",
+     "short": false,
+     "author": "SciShow Kids"
+    },
+    {
+     "id": "vD-ZwMjRDPU",
+     "title": "Water's Amazing Journey | SciShow Kids",
+     "short": false,
+     "author": "SciShow Kids"
+    },
+    {
+     "id": "UQjT5uKp2hg",
+     "title": "Why Are There Seasons?",
+     "short": false,
+     "author": "SciShow Kids"
+    },
+    {
+     "id": "WqgVks9NViQ",
+     "title": "How Do Plant Seeds Travel? | Spring is Here! | SciShow Kids",
+     "short": false,
+     "author": "SciShow Kids"
+    },
+    {
+     "id": "tkFPyue5X3Q",
+     "title": "How Does A Seed Become A Plant? | Backyard Science | SciShow Kids",
+     "short": false,
+     "author": "SciShow Kids"
+    },
+    {
+     "id": "0jKoOUZ1GBM",
+     "title": "Every Kind of Volcano | SciShow Kids",
+     "short": false,
+     "author": "SciShow Kids"
+    }
+   ]
+  },
+  {
+   "name": "Smithsonian National Museum of Natural History",
+   "handle": "@nationalmuseumofnaturalhistory",
+   "url": "https://www.youtube.com/@nationalmuseumofnaturalhistory",
+   "categories": [
+    "science-nature"
+   ],
+   "ages": [
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Official museum channel; the Smithsonian Video for Kids series explains insects and animal adaptations.",
+   "caution": "Mostly adult museum content on the channel; only the kids videos are chosen.",
+   "videos": [
+    {
+     "id": "iq63QW8g7jI",
+     "title": "Explore Animal Adaptations | Smithsonian Video for Kids",
+     "short": false,
+     "author": "Smithsonian's National Museum of Natural History"
+    },
+    {
+     "id": "kdC7FHxi-Lg",
+     "title": "What Is an Insect? Smithsonian Video for Kids",
+     "short": false,
+     "author": "Smithsonian's National Museum of Natural History"
+    }
+   ]
+  },
+  {
+   "name": "Elementary Math with Mr. J",
+   "handle": "@elementarymathwithmr.j9028",
+   "url": "https://www.youtube.com/@elementarymathwithmr.j9028",
+   "categories": [
+    "maths"
+   ],
+   "ages": [
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Teacher-led practice videos following K-4 standards (addition, multiplication flashcards); free.",
+   "caution": "Plain classroom style; US standards.",
+   "videos": [
+    {
+     "id": "jX9_3wj5zbM",
+     "title": "2-Digit Addition Practice | Elementary Math with Mr. J",
+     "short": false,
+     "author": "Elementary Math with Mr. J"
+    },
+    {
+     "id": "Dnru9fG-Fn8",
+     "title": "Multiplication Flashcards (Beginner) | Elementary Math with Mr. J",
+     "short": false,
+     "author": "Elementary Math with Mr. J"
+    },
+    {
+     "id": "no8sKeQ9eio",
+     "title": "3-Digit Addition Practice | Elementary Math with Mr. J",
+     "short": false,
+     "author": "Elementary Math with Mr. J"
+    }
+   ]
+  },
+  {
+   "name": "Homeschool Pop",
+   "handle": "@HomeschoolPop",
+   "url": "https://www.youtube.com/@HomeschoolPop",
+   "categories": [
+    "maths",
+    "science-nature",
+    "history-world"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Full elementary lessons on addition, multiplication, the solar system and more, made by a homeschool dad (Daniel).",
+   "caution": "Independent; US curriculum framing.",
+   "videos": [
+    {
+     "id": "TKAhQ-9BQnw",
+     "title": "Multiplication for Kids – Full Math Lesson | Homeschool Pop",
+     "short": false,
+     "author": "Homeschool Pop"
+    },
+    {
+     "id": "YSDdPEV8cs4",
+     "title": "Addition for Kids – Full Math Lesson | Homeschool Pop",
+     "short": false,
+     "author": "Homeschool Pop"
+    },
+    {
+     "id": "mxzyANgHrS0",
+     "title": "The Solar System for Kids | Sun, Moon, & Planets",
+     "short": false,
+     "author": "Homeschool Pop"
+    },
+    {
+     "id": "kYJt5kWNsbM",
+     "title": "Cool Science Videos for Kids",
+     "short": false,
+     "author": "Homeschool Pop"
+    },
+    {
+     "id": "tClxdOsC_JY",
+     "title": "Ancient Rome for Kids | Roman History",
+     "short": false,
+     "author": "Homeschool Pop"
+    },
+    {
+     "id": "jloEzVh31TE",
+     "title": "Ancient Greece for Kids | History Learning Video",
+     "short": false,
+     "author": "Homeschool Pop"
+    }
+   ]
+  },
+  {
+   "name": "Khan Academy Kids",
+   "handle": "@KhanAcademyKids",
+   "url": "https://www.youtube.com/@KhanAcademyKids",
+   "categories": [
+    "maths",
+    "reading-phonics",
+    "stories-read-aloud"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Official channel of the free Khan Academy Kids app (nonprofit Khan Academy); short counting clips with Peck the Bird.",
+   "caution": "Very short clips; the app is the main product.",
+   "videos": [
+    {
+     "id": "OinudV2LWlo",
+     "title": "Count to 10 | Counting 1-10 | Khan Academy Kids",
+     "short": false,
+     "author": "Khan Academy Kids"
+    },
+    {
+     "id": "N8Yba7GEbV4",
+     "title": "Count to 2 | Counting 1-10 | Khan Academy Kids",
+     "short": false,
+     "author": "Khan Academy Kids"
+    },
+    {
+     "id": "60zbfRwSRCg",
+     "title": "Count to 5 | Counting 1-10 | Khan Academy Kids",
+     "short": false,
+     "author": "Khan Academy Kids"
+    },
+    {
+     "id": "-ygaGB1evYs",
+     "title": "Count to 6 | Counting 1-10 | Khan Academy Kids",
+     "short": false,
+     "author": "Khan Academy Kids"
+    },
+    {
+     "id": "e9jMgN5gtlg",
+     "title": "Count to 7 | Counting 1-10 | Khan Academy Kids",
+     "short": false,
+     "author": "Khan Academy Kids"
+    },
+    {
+     "id": "k3SWs4MOBG4",
+     "title": "Read Aloud | Snow Day | Khan Academy Kids",
+     "short": true,
+     "author": "Khan Academy Kids"
+    }
+   ]
+  },
+  {
+   "name": "Math Antics",
+   "handle": "@mathantics",
+   "url": "https://www.youtube.com/@mathantics",
+   "categories": [
+    "maths"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Long-running educator channel with clear, calm animated explanations of fractions, order of operations and more.",
+   "caution": "Some videos tease paid content on mathantics.com.",
+   "videos": [
+    {
+     "id": "I1u3pM9g9o8",
+     "title": "What Are Fractions? - Math Antics",
+     "short": false,
+     "author": "mathantics"
+    },
+    {
+     "id": "pWJzqTYS8no",
+     "title": "Fractions on the Number Line - Math Antics",
+     "short": false,
+     "author": "mathantics"
+    },
+    {
+     "id": "AtBUQH8Tkqc",
+     "title": "Math Antics - Simplifying Fractions",
+     "short": false,
+     "author": "mathantics"
+    },
+    {
+     "id": "qk2oP6FZ6HA",
+     "title": "Math Antics - Mixed Numbers",
+     "short": false,
+     "author": "mathantics"
+    },
+    {
+     "id": "dAgfnK528RA",
+     "title": "Math Antics - Order Of Operations",
+     "short": false,
+     "author": "mathantics"
+    }
+   ]
+  },
+  {
+   "name": "Numberblocks",
+   "handle": "@Numberblocks",
+   "url": "https://www.youtube.com/@Numberblocks",
+   "categories": [
+    "maths"
+   ],
+   "ages": [
+    "3-5"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Official BBC/CBBeebies Numberblocks (Alphablocks Ltd): full episodes teaching counting, number bonds and early arithmetic through characters made of blocks.",
+   "caution": "Long compilations also on channel; episodes are short and calm.",
+   "videos": [
+    {
+     "id": "IqkSbJqplpg",
+     "title": "One, Two, Three | Full Episode - S1 E5 | Numberblocks (Level 1 - Red 🔴)",
+     "short": false,
+     "author": "Numberblocks"
+    },
+    {
+     "id": "duz3rBTjE-Q",
+     "title": "@Numberblocks- Three, Two, One. Go! | Learn to Count",
+     "short": false,
+     "author": "Numberblocks"
+    },
+    {
+     "id": "X5Q18PkuLtM",
+     "title": "Six | Full Episode - S2 E1 | Numberblocks (Level 2 - Orange 🟠)",
+     "short": false,
+     "author": "Numberblocks"
+    },
+    {
+     "id": "ZNNUo-uQYwQ",
+     "title": "Ten | Full Episode - S2 E5 | Numberblocks Level 2 - Orange 🟠",
+     "short": false,
+     "author": "Numberblocks"
+    },
+    {
+     "id": "UdmHrpyZfQc",
+     "title": "Odds and Evens | Full Episode - S2 E11 | Numberblocks (Level 2 - Orange 🟠)",
+     "short": false,
+     "author": "Numberblocks"
+    },
+    {
+     "id": "SkuHXMiJwFw",
+     "title": "The Two Tree | Full Episode - S2 E13 | Numberblocks (Level 2 - Orange 🟠)",
+     "short": false,
+     "author": "Numberblocks"
+    }
+   ]
+  },
+  {
+   "name": "Alphablocks",
+   "handle": "@officialalphablocks",
+   "url": "https://www.youtube.com/@officialalphablocks",
+   "categories": [
+    "reading-phonics"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Official channel of the BBC CBeebies phonics series (Blue Zoo animation, made with literacy experts); letters blend into words to teach sounding out and spelling.",
+   "caution": "UK accent and UK phonics order; some clips are long compilations.",
+   "videos": [
+    {
+     "id": "0FnPvbIXAtk",
+     "title": "Alphablocks - ABC's | Letter Sounds | Words Are Everywhere | Phonics",
+     "short": false,
+     "author": "Alphablocks"
+    },
+    {
+     "id": "2GhPiQ2r4og",
+     "title": "Letter Sounds H B F L 📚 | Lesson Four - Phonics Made Easy | Alphablocks",
+     "short": false,
+     "author": "Alphablocks"
+    },
+    {
+     "id": "-1WEie8vWIs",
+     "title": "Phonetic Sounds from A to Z | Learn to Read and Spell for Kids Compilation | Alphablocks",
+     "short": false,
+     "author": "Alphablocks"
+    },
+    {
+     "id": "xg4_gWt8N_Q",
+     "title": "The Alphabet From A - Z | Phonics For Kids - Learn To Read | Alphablocks",
+     "short": false,
+     "author": "Alphablocks"
+    },
+    {
+     "id": "p5IyWs3SnBo",
+     "title": "Alphablocks - Fun and Games! | Phonics | Learn to Read",
+     "short": false,
+     "author": "Alphablocks"
+    },
+    {
+     "id": "s7LjGDcXqcs",
+     "title": "Awesome Alphabet | Phonics for Kids - Learn To Read | Alphablocks",
+     "short": false,
+     "author": "Alphablocks"
+    }
+   ]
+  },
+  {
+   "name": "Have Fun Teaching",
+   "handle": "@havefunteaching",
+   "url": "https://www.youtube.com/@havefunteaching",
+   "categories": [
+    "reading-phonics"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Educator-run channel (Have Fun Teaching) with letter-by-letter songs and a widely used alphabet and letter-sounds song for early readers.",
+   "caution": "Song-based, upbeat pace; some videos promote the company's teacher resources.",
+   "videos": [
+    {
+     "id": "36IBDpTRVNE",
+     "title": "Alphabet Song | ABC Song | Phonics Song",
+     "short": false,
+     "author": "Have Fun Teaching"
+    },
+    {
+     "id": "7U4Ugu1Y1u0",
+     "title": "Alphabet Song",
+     "short": false,
+     "author": "Have Fun Teaching"
+    },
+    {
+     "id": "_6Jz0Jp4XBY",
+     "title": "Letter A Song",
+     "short": false,
+     "author": "Have Fun Teaching"
+    },
+    {
+     "id": "_8oRsEQD2nI",
+     "title": "Letter S Song",
+     "short": false,
+     "author": "Have Fun Teaching"
+    },
+    {
+     "id": "bv7_iA6AgVY",
+     "title": "Letter L Song",
+     "short": false,
+     "author": "Have Fun Teaching"
+    },
+    {
+     "id": "HVULdcSsuZg",
+     "title": "Letter Y Song",
+     "short": false,
+     "author": "Have Fun Teaching"
+    }
+   ]
+  },
+  {
+   "name": "Jack Hartmann Kids Music Channel",
+   "handle": "@JackHartmann",
+   "url": "https://www.youtube.com/@JackHartmann",
+   "categories": [
+    "reading-phonics",
+    "music-movement",
+    "maths"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Educator-musician Jack Hartmann's songs for letter sounds, the alphabet and sight words, with movement.",
+   "caution": "Very upbeat; US-centric; large catalog includes many songs beyond reading.",
+   "videos": [
+    {
+     "id": "3zJJ1S6-rMc",
+     "title": "Sight Word Rap 1 | Sight Words | High Frequency Words | Jump Out Words | Jack Hartmann",
+     "short": false,
+     "author": "Jack Hartmann Kids Music Channel"
+    },
+    {
+     "id": "Qy1Kmt9sMOA",
+     "title": "Learning Letter Sounds | Version 1 | Alphabet Song for Kids | Phonics for Kids | Jack Hartmann",
+     "short": false,
+     "author": "Jack Hartmann Kids Music Channel"
+    },
+    {
+     "id": "mQZ-c3_EDj4",
+     "title": "Learn The Letter W | Let's Learn About The Alphabet | Phonics Song for Kids | Jack Hartmann",
+     "short": false,
+     "author": "Jack Hartmann Kids Music Channel"
+    },
+    {
+     "id": "Sq6_RMlackg",
+     "title": "MOVE Like the Animals Do and FREEZE! | Jack Hartmann",
+     "short": false,
+     "author": "Jack Hartmann Kids Music Channel"
+    },
+    {
+     "id": "PBUdaWdVL7E",
+     "title": "Move FAST and SLOW | Jack Hartmann",
+     "short": false,
+     "author": "Jack Hartmann Kids Music Channel"
+    },
+    {
+     "id": "6ool7VhrmVE",
+     "title": "Head, Shoulders, Knees and Toes! | Jack Hartmann",
+     "short": false,
+     "author": "Jack Hartmann Kids Music Channel"
+    }
+   ]
+  },
+  {
+   "name": "Mr T's Phonics (Mr Thorne Does Phonics)",
+   "handle": "@MrTsPhonics",
+   "url": "https://www.youtube.com/@MrTsPhonics",
+   "categories": [
+    "reading-phonics"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Teacher-made UK phonics series: Mr Thorne and Geraldine the Giraffe teach single sounds, digraphs and trigraphs one at a time.",
+   "caution": "Older, low-budget production; British accent.",
+   "videos": [
+    {
+     "id": "LXkE8aWfg2E",
+     "title": "The ar Sound | Phonics for Kids with Geraldine the Giraffe | Mr Thorne Does Phonics",
+     "short": false,
+     "author": "Mr T's Phonics"
+    },
+    {
+     "id": "finOGW5MCCs",
+     "title": "Mr Thorne Does Phonics - aw",
+     "short": false,
+     "author": "Mr T's Phonics"
+    },
+    {
+     "id": "9Ci0oEO8dXE",
+     "title": "The ee Sound | Phonics for Kids with Geraldine the Giraffe | Mr Thorne Does Phonics",
+     "short": false,
+     "author": "Mr T's Phonics"
+    },
+    {
+     "id": "uxDatnyiYPI",
+     "title": "Mr Thorne Does Phonics - /ai/",
+     "short": false,
+     "author": "Mr T's Phonics"
+    }
+   ]
+  },
+  {
+   "name": "Oxford Owl - Learning at Home",
+   "handle": "@OxfordOwlHome",
+   "url": "https://www.youtube.com/@OxfordOwlHome",
+   "categories": [
+    "reading-phonics"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Oxford University Press channel with short parent-facing videos on how phonics works, blending sounds and pronouncing the 44 sounds correctly.",
+   "caution": "Mostly talks to parents, not children; UK phonics terms.",
+   "videos": [
+    {
+     "id": "vqvqMtSNswo",
+     "title": "Phonics: How to blend sounds to read words | Oxford Owl",
+     "short": false,
+     "author": "Oxford Owl - Learning at Home"
+    },
+    {
+     "id": "l8Oj6_6oJq8",
+     "title": "How to support phonics learning at home | Oxford Owl",
+     "short": false,
+     "author": "Oxford Owl - Learning at Home"
+    },
+    {
+     "id": "42jb6PopZCI",
+     "title": "What is phonics? | Oxford Owl",
+     "short": false,
+     "author": "Oxford Owl - Learning at Home"
+    },
+    {
+     "id": "JGkwTgcsW54",
+     "title": "Phonics game: Jump to it! | Oxford Owl",
+     "short": false,
+     "author": "Oxford Owl - Learning at Home"
+    }
+   ]
+  },
+  {
+   "name": "PBS KIDS",
+   "handle": "@PBSKIDS",
+   "url": "https://www.youtube.com/@PBSKIDS",
+   "categories": [
+    "reading-phonics",
+    "stories-read-aloud",
+    "life-skills-feelings"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "US public broadcaster's official channel; Super Why teaches reading skills and Molly of Denali builds informational-text reading, with a read-along.",
+   "caution": "Broad channel with many shows; pick the reading ones. Some compilations.",
+   "videos": [
+    {
+     "id": "IBL32r1iD6A",
+     "title": "SUPER WHY! | Super Readers: Learn To Read With Super Why, Alpha Pig and More Compilation | PBS KIDS",
+     "short": false,
+     "author": "PBS KIDS"
+    },
+    {
+     "id": "1rR8I0HIfxs",
+     "title": "SUPER WHY! Compilation | Music and Spelling | PBS KIDS",
+     "short": false,
+     "author": "PBS KIDS"
+    },
+    {
+     "id": "7bZcsjw_jt4",
+     "title": "Crane Song | Molly of Denali READ ALONG! | PBS KIDS",
+     "short": false,
+     "author": "PBS KIDS"
+    },
+    {
+     "id": "jTHxoSSUDZA",
+     "title": "Molly of Denali | Molly Learns First Aid! | PBS KIDS",
+     "short": false,
+     "author": "PBS KIDS"
+    },
+    {
+     "id": "J-p7H9xkFK4",
+     "title": "Sesame Street | Letter of the day: B | PBS KIDS",
+     "short": false,
+     "author": "PBS KIDS"
+    },
+    {
+     "id": "TGgC8i5dQHk",
+     "title": "PBS KIDS Talk About | FEELINGS & EMOTIONS! | PBS KIDS",
+     "short": false,
+     "author": "PBS KIDS"
+    }
+   ]
+  },
+  {
+   "name": "Rock 'N Learn",
+   "handle": "@rocknlearn",
+   "url": "https://www.youtube.com/@rocknlearn",
+   "categories": [
+    "reading-phonics"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Educational publisher of a structured four-part phonics program (short vowels, blends, digraphs, long vowels) delivered through songs and animation.",
+   "caution": "Dated animation; several uploads are long full-program videos.",
+   "videos": [
+    {
+     "id": "U_kXAIQzeJk",
+     "title": "Learn to Read with Phonics | Complete Program by Rock ‘N Learn",
+     "short": false,
+     "author": "Rock 'N Learn"
+    },
+    {
+     "id": "Jam0DCe_bYo",
+     "title": "Learn to Read with Phonics | Short Vowels, Consonants, Consonant-Vowel-Consonant Words | Part 1 of 4",
+     "short": false,
+     "author": "Rock 'N Learn"
+    },
+    {
+     "id": "j_VJHGxAo-0",
+     "title": "Digraphs and Trigraphs | Fun Phonics Songs | Rock ’N Learn",
+     "short": false,
+     "author": "Rock 'N Learn"
+    },
+    {
+     "id": "bVeP6JISfyw",
+     "title": "Animals ABC Phonics Song for Kids | Two Animals for Each Letter of the Alphabet | Rock ’N Learn",
+     "short": false,
+     "author": "Rock 'N Learn"
+    },
+    {
+     "id": "PUoWLHgTyW8",
+     "title": "ABC Phonics Song with Baby Bradley | Two Words for Each Letter of the Alphabet | Rock ‘N Learn",
+     "short": false,
+     "author": "Rock 'N Learn"
+    }
+   ]
+  },
+  {
+   "name": "Sesame Street",
+   "handle": "@SesameStreet",
+   "url": "https://www.youtube.com/@SesameStreet",
+   "categories": [
+    "reading-phonics",
+    "life-skills-feelings",
+    "yoga-calm"
+   ],
+   "ages": [
+    "3-5"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Official channel of Sesame Workshop's long-running preschool series; Letter of the Day segments teach letter recognition and words.",
+   "caution": "US-centric; the channel also posts general entertainment clips and long compilations.",
+   "videos": [
+    {
+     "id": "GP0m7l57Rxo",
+     "title": "Sesame Street: Letter K (Letter of the Day)",
+     "short": false,
+     "author": "Sesame Street"
+    },
+    {
+     "id": "toSm_flWhyE",
+     "title": "Sesame Street: Letter C (Letter of the Day)",
+     "short": false,
+     "author": "Sesame Street"
+    },
+    {
+     "id": "BZETT0t62Kg",
+     "title": "Sesame Street: Letter E (Letter of the Day)",
+     "short": false,
+     "author": "Sesame Street"
+    },
+    {
+     "id": "NYaNvGqrtcc",
+     "title": "Sesame Street: Letter G (Letter of the Day)",
+     "short": false,
+     "author": "Sesame Street"
+    },
+    {
+     "id": "9DKHfrw6D98",
+     "title": "Sesame Street: Letter Q (Letter of the Day Song)",
+     "short": false,
+     "author": "Sesame Street"
+    },
+    {
+     "id": "I85gpjErUVw",
+     "title": "Sesame Street: Elmo's Mindfulness Spectacular!",
+     "short": false,
+     "author": "Sesame Street"
+    }
+   ]
+  },
+  {
+   "name": "Super Simple ABCs",
+   "handle": "@SuperSimpleABCs",
+   "url": "https://www.youtube.com/@SuperSimpleABCs",
+   "categories": [
+    "reading-phonics",
+    "english-language"
+   ],
+   "ages": [
+    "3-5"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Alphabet and phonics sub-channel of Super Simple (a children's English-teaching studio); calm, repetitive letter-sound songs.",
+   "caution": "Only the ABCs channel is included; the main Super Simple Songs channel is not.",
+   "videos": [
+    {
+     "id": "EVTB8xIHWU0",
+     "title": "ABC Songs | Phonics Songs | Lowercase | ​​🌈 Super Simple ABCs",
+     "short": false,
+     "author": "Super Simple ABCs"
+    },
+    {
+     "id": "Wvns1A5hmOs",
+     "title": "Phonics Alphabet Song (Lowercase) | Super Simple ABCs",
+     "short": false,
+     "author": "Super Simple ABCs"
+    },
+    {
+     "id": "kmkdq8Sya54",
+     "title": "The Sounds of the Alphabet | A-B-C | ​​🌈 Super Simple ABCs",
+     "short": false,
+     "author": "Super Simple ABCs"
+    },
+    {
+     "id": "mYOl_L58PlE",
+     "title": "Phonics Alphabet Song (Uppercase) | Super Simple ABCs",
+     "short": false,
+     "author": "Super Simple ABCs"
+    }
+   ]
+  },
+  {
+   "name": "The Learning Station",
+   "handle": "@Learningstationmusic",
+   "url": "https://www.youtube.com/@Learningstationmusic",
+   "categories": [
+    "reading-phonics",
+    "music-movement"
+   ],
+   "ages": [
+    "3-5"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Educator-run kids music channel with a letter-by-letter 'Learn the Letter' phonics song series plus movement songs for preschool.",
+   "caution": "Some high-energy songs; huge catalog beyond phonics.",
+   "videos": [
+    {
+     "id": "NMybj_fDfWA",
+     "title": "Learn the Letter A ♫ Phonics Song for Kids ♫ Learn the Alphabet ♫ Kids Songs by The Learning Station",
+     "short": false,
+     "author": "TheLearningStation - Kids Songs and Nursery Rhymes"
+    },
+    {
+     "id": "cd5Q8vovMrY",
+     "title": "Learn the Letter P ♫ Phonics Song for Kids ♫ Learn the Alphabet ♫ Kids Songs by The Learning Station",
+     "short": false,
+     "author": "TheLearningStation - Kids Songs and Nursery Rhymes"
+    },
+    {
+     "id": "4imvS3qpNPg",
+     "title": "Learn the Letter Q ♫ Phonics Song for Kids ♫ Learn the Alphabet ♫ Kids Songs by The Learning Station",
+     "short": false,
+     "author": "TheLearningStation - Kids Songs and Nursery Rhymes"
+    },
+    {
+     "id": "d-SiINkTvzE",
+     "title": "Learn the Letter R ♫ Phonics Song for Kids ♫ Learn the Alphabet ♫ Kids Songs by The Learning Station",
+     "short": false,
+     "author": "TheLearningStation - Kids Songs and Nursery Rhymes"
+    },
+    {
+     "id": "bf89kc6koUI",
+     "title": "Learn the Letter S ♫ Phonics Song for Kids ♫ Learn the Alphabet ♫ Kids Songs by The Learning Station",
+     "short": false,
+     "author": "TheLearningStation - Kids Songs and Nursery Rhymes"
+    },
+    {
+     "id": "NwT5oX_mqS0",
+     "title": "Shake Your Sillies Out ♫ Brain Breaks Songs for Kids ♫ Kids Action Songs by The Learning Station",
+     "short": false,
+     "author": "TheLearningStation - Kids Songs and Nursery Rhymes"
+    }
+   ]
+  },
+  {
+   "name": "British Council | LearnEnglish Kids",
+   "handle": "@BritishCouncilLEKids",
+   "url": "https://www.youtube.com/@BritishCouncilLEKids",
+   "categories": [
+    "english-language",
+    "stories-read-aloud"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "British Council's channel for children learning English as a second language: short animated stories and songs with on-screen text to read along.",
+   "caution": "Older, simple animation; most videos were not embeddable in oEmbed checks, only two passed.",
+   "videos": [
+    {
+     "id": "GbzMC6qAzVU",
+     "title": "Little Red Riding Hood - Kids Stories - LearnEnglish Kids British Council",
+     "short": false,
+     "author": "British Council | LearnEnglish Kids"
+    },
+    {
+     "id": "rKB1_wBueFM",
+     "title": "Jack and the beanstalk - Kids Stories - LearnEnglish Kids British Council",
+     "short": false,
+     "author": "British Council | LearnEnglish Kids"
+    }
+   ]
+  },
+  {
+   "name": "Ms Rachel - Toddler Learning Videos",
+   "handle": "@msrachel",
+   "url": "https://www.youtube.com/@msrachel",
+   "categories": [
+    "english-language"
+   ],
+   "ages": [
+    "3-5"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Official Songs for Littles channel; Ms Rachel (masters in music education and in early childhood education) models speech, letters and phonics for toddlers.",
+   "caution": "Mainly ages 1-4; some uploads are hour-long compilations; many look-alike unofficial uploads exist, use this handle only.",
+   "videos": [
+    {
+     "id": "b051ktudQDQ",
+     "title": "ABC Song - The Alphabet - ABCs & 123s - Phonics - Kids Songs & Nursery Rhymes for Children",
+     "short": false,
+     "author": "Ms Rachel - Toddler Learning Videos"
+    },
+    {
+     "id": "ZA9DTkaR6ao",
+     "title": "Letter Sounds Phonics Song YouTube Plus More Learning Songs for Kids",
+     "short": false,
+     "author": "Ms Rachel - Toddler Learning Videos"
+    }
+   ]
+  },
+  {
+   "name": "Quaid Say Baatein",
+   "handle": "@QuaidSayBaatein",
+   "url": "https://www.youtube.com/@QuaidSayBaatein",
+   "categories": [
+    "urdu",
+    "history-world",
+    "life-skills-feelings"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "ur"
+   ],
+   "why": "Urdu animated series in which a girl, Zainab, learns from the sayings of Quaid-e-Azam Muhammad Ali Jinnah; the channel is the series' own upload source.",
+   "caution": "Patriotic biography theme; some uploads are long all-episode compilations; the producer was not independently verified.",
+   "videos": [
+    {
+     "id": "igg1uZ92y7U",
+     "title": "Quaid Say Baatein | 11th September Special | Quotes of Quaid | Urdu Kids Cartoons",
+     "short": false,
+     "author": "Quaid Say Baatein"
+    },
+    {
+     "id": "oAo9NftV204",
+     "title": "Quaid Say Baatein اُردو کارٹون | Season 2 All Episodes | Zainab and Quaid-e-Azam | SN1",
+     "short": false,
+     "author": "Quaid Say Baatein"
+    },
+    {
+     "id": "-O7rURZFvqM",
+     "title": "Quaid Say Baatein اُردو کارٹون | Short Series 2 | Zainab and Quaid-e-Azam | SN2",
+     "short": false,
+     "author": "Quaid Say Baatein"
+    },
+    {
+     "id": "5qJCR0rcrFE",
+     "title": "Quaid Say Baatein | Short Series 2 | Zainab and Quaid-e-Azam | SN2V",
+     "short": false,
+     "author": "Quaid Say Baatein"
+    },
+    {
+     "id": "QDbmAymzADU",
+     "title": "Quaid Se Batain اُردو کارٹون | Short Series | Zainab and Quaid-e-Azam | SN2",
+     "short": false,
+     "author": "Quaid Say Baatein"
+    },
+    {
+     "id": "deCjK0or7GI",
+     "title": "Quaid Say Baatein | Season 1 | Episode 1 | Urdu Kids Cartoons | SN2",
+     "short": false,
+     "author": "Quaid Say Baatein"
+    }
+   ]
+  },
+  {
+   "name": "Rafi Peer Kids TV",
+   "handle": "@simsimhamaraofficial",
+   "url": "https://www.youtube.com/@simsimhamaraofficial",
+   "categories": [
+    "urdu",
+    "life-skills-feelings",
+    "reading-phonics"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "ur"
+   ],
+   "why": "Official channel of Sim Sim Hamara, the Urdu Pakistani co-production of Sesame Street by Rafi Peer; channel description says it builds children's language and critical-thinking skills.",
+   "caution": "Episodes are old (about 2011 to 2012) with dated video quality; USAID-backed era content.",
+   "videos": [
+    {
+     "id": "S4YEuNsa1c0",
+     "title": "Rani Ka Sawal - Episode 26 (Sim Sim Hamara)",
+     "short": false,
+     "author": "Rafi Peer Kids TV"
+    },
+    {
+     "id": "ATk_Qp9EodI",
+     "title": "Episode 5 | Sim Sim Hamara",
+     "short": false,
+     "author": "Rafi Peer Kids TV"
+    },
+    {
+     "id": "RpRRxRwSAcA",
+     "title": "Episode 9 | Sim Sim Hamara",
+     "short": false,
+     "author": "Rafi Peer Kids TV"
+    },
+    {
+     "id": "w1uMsF69f6Y",
+     "title": "Episode 10 | Sim Sim Hamara",
+     "short": false,
+     "author": "Rafi Peer Kids TV"
+    },
+    {
+     "id": "Odqu7_9WSsw",
+     "title": "Aaj Ka Lafz - Episode 20 (Sim Sim Hamara)",
+     "short": false,
+     "author": "Rafi Peer Kids TV"
+    },
+    {
+     "id": "X9uIgR7Lrfk",
+     "title": "Sim Sim Hamara - Behind The Scenes",
+     "short": false,
+     "author": "Rafi Peer Kids TV"
+    }
+   ]
+  },
+  {
+   "name": "Sabaq Foundation",
+   "handle": "@sabaqpk",
+   "url": "https://www.youtube.com/@sabaqpk",
+   "categories": [
+    "urdu",
+    "maths"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "ur"
+   ],
+   "why": "Pakistani non-profit (sabaq.pk) producing free Urdu video lectures for school boards; these are Urdu letter, handwriting and reading-comprehension lessons.",
+   "caution": "Plain lecture style, little animation; best for early primary children learning with a parent or teacher.",
+   "videos": [
+    {
+     "id": "wfaXBxQZnbI",
+     "title": "Urdu Letter Alif Madda آ کی پڑھائی, Lecture | Sabaq.pk",
+     "short": false,
+     "author": "Sabaq Foundation - Free Videos & Tests, Grades K-14"
+    },
+    {
+     "id": "o8nXwV76dc4",
+     "title": "Urdu Letter Toy ط کی پڑھائی, Lecture | Sabaq.pk",
+     "short": false,
+     "author": "Sabaq Foundation - Free Videos & Tests, Grades K-14"
+    },
+    {
+     "id": "4uEoSh-dv6c",
+     "title": "Urdu alphabets لکھائی کی مشق: ا تا ے, Lecture | Sabaq.pk",
+     "short": false,
+     "author": "Sabaq Foundation - Free Videos & Tests, Grades K-14"
+    },
+    {
+     "id": "pWNQAhviypQ",
+     "title": "Small Letters of Urdu Alphabets (ی to ب)حروف تہجی کی چھوٹی اشکال, Lecture | Sabaq.pk",
+     "short": false,
+     "author": "Sabaq Foundation - Free Videos & Tests, Grades K-14"
+    },
+    {
+     "id": "knHoxmWm3HA",
+     "title": "Urdu Reading Comprehension (Poem) ہم پاکستانی بچے ہیں(نظم)۔پڑھائی | Sabaq.pk",
+     "short": false,
+     "author": "Sabaq Foundation - Free Videos & Tests, Grades K-14"
+    },
+    {
+     "id": "7gKLBDOpdVw",
+     "title": "Urdu Reading Comprehension (Story) خزانہ۔پڑھائی, Lecture | Sabaq.pk",
+     "short": false,
+     "author": "Sabaq Foundation - Free Videos & Tests, Grades K-14"
+    }
+   ]
+  },
+  {
+   "name": "Taleemabad",
+   "handle": "@Taleemabad",
+   "url": "https://www.youtube.com/@Taleemabad",
+   "categories": [
+    "urdu",
+    "science-nature",
+    "reading-phonics",
+    "stories-read-aloud"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "ur"
+   ],
+   "why": "Pakistani ed-tech company; Urdu cartoon Science With Bilquis, a science jingle and Urdu learning cartoons.",
+   "caution": "Made by Taleemabad, the organisation behind this app, so treat it as a disclosed interest; many uploads are app promos, only the learning videos are listed.",
+   "videos": [
+    {
+     "id": "kAZtwfeI7js",
+     "title": "Science With Bilquis By Taleemabad (Episode 1) | Kids Cartoons in Urdu",
+     "short": false,
+     "author": "Taleemabad"
+    },
+    {
+     "id": "CmlccZD1yxw",
+     "title": "Kids Science Jingle by @natashanoorani  | Informative Songs for Children | Taleemabad",
+     "short": false,
+     "author": "Taleemabad"
+    },
+    {
+     "id": "s9WCUGhKkAY",
+     "title": "Choti Yaay Ki Awaz | Informative Urdu Learning Cartoon Video for Kids",
+     "short": false,
+     "author": "Taleemabad"
+    },
+    {
+     "id": "PDjBSuB4us8",
+     "title": "Huroof- E-Tahaji Song | Urdu Poem for Kids | Learn Urdu",
+     "short": false,
+     "author": "Taleemabad"
+    },
+    {
+     "id": "0dc9ZvdbK6s",
+     "title": "Alif ki Awaz | Urdu Huroof-E-Tahajji | Urdu Grammar Poems for Kids",
+     "short": false,
+     "author": "Taleemabad"
+    },
+    {
+     "id": "aYHWVvMR-Ic",
+     "title": "Wahid Jammah | Informative kids Learning Songs | Urdu Poem | Taleemabad",
+     "short": false,
+     "author": "Taleemabad"
+    }
+   ]
+  },
+  {
+   "name": "Urdu with Chachu",
+   "handle": "@urduwithchachu",
+   "url": "https://www.youtube.com/@urduwithchachu",
+   "categories": [
+    "urdu",
+    "english-language"
+   ],
+   "ages": [
+    "3-5"
+   ],
+   "languages": [
+    "ur",
+    "en"
+   ],
+   "why": "Sequenced beginner Urdu lessons for babies, toddlers and young kids: each episode is a short story with Chachu plus a song on numbers, colours, family, days of the week.",
+   "caution": "Small channel (about 27 videos in total) so the set is short; English narration mixed in for learners of Urdu.",
+   "videos": [
+    {
+     "id": "Oc1qnZVIFm0",
+     "title": "Ep 1 Numbers and Colors Song",
+     "short": false,
+     "author": "Urdu with Chachu"
+    },
+    {
+     "id": "6oXNOiRcNW0",
+     "title": "EPISODE 2: Chachu Goes to the Doctor | Fun Urdu Lessons | Babies, Toddlers, Kids | Basic Urdu",
+     "short": false,
+     "author": "Urdu with Chachu"
+    },
+    {
+     "id": "jCnaDMGL9pg",
+     "title": "Episode 7 - Get Ready with Chachu! | Urdu Lessons | Babies, Toddlers, Kids | Basic Urdu | Learn Urdu",
+     "short": false,
+     "author": "Urdu with Chachu"
+    },
+    {
+     "id": "ofcA6YiQwDA",
+     "title": "Episode 14 - More Colors! | Urdu Lessons | Babies, Toddlers, Kids | Basic Urdu | Learn Urdu",
+     "short": false,
+     "author": "Urdu with Chachu"
+    },
+    {
+     "id": "KIzH1Gkt4oo",
+     "title": "Episode 13 - Family Birthday! | Urdu Lessons | Babies, Toddlers, Kids | Basic Urdu | Learn Urdu",
+     "short": false,
+     "author": "Urdu with Chachu"
+    },
+    {
+     "id": "js4TDYuhZH8",
+     "title": "Episode 16 - Days of the week! | Urdu Lessons | Babies, Toddlers, Kids | Basic Urdu | Learn Urdu",
+     "short": false,
+     "author": "Urdu with Chachu"
+    }
+   ]
+  },
+  {
+   "name": "We The Masti Kids",
+   "handle": "@WeTheMastiKids",
+   "url": "https://www.youtube.com/@WeTheMastiKids",
+   "categories": [
+    "urdu"
+   ],
+   "ages": [
+    "6-8"
+   ],
+   "languages": [
+    "ur",
+    "en"
+   ],
+   "why": "Two brothers host numbered Learn Urdu lessons (pronouns, emotions, conversation) and vocabulary videos such as opposites and things outside the house.",
+   "caution": "Independent family channel aimed at children learning Urdu as a second language; English explanations mixed with Urdu.",
+   "videos": [
+    {
+     "id": "HFGIzC_5uQE",
+     "title": "Learn Urdu with We The Masti Kids - Lesson 1 | I, We, You",
+     "short": false,
+     "author": "We The Masti Kids"
+    },
+    {
+     "id": "vzTxBHb1BlE",
+     "title": "Emotions in Urdu | Learn Urdu with We The Masti Kids - Lesson 17 | Jazbaat | Emotions | Feelings",
+     "short": false,
+     "author": "We The Masti Kids"
+    },
+    {
+     "id": "3DYK5AZeGEA",
+     "title": "Learn Urdu with We The Masti Kids - Lesson 19 | Urdu Conversation",
+     "short": false,
+     "author": "We The Masti Kids"
+    },
+    {
+     "id": "oVidUEjctUI",
+     "title": "Opposite Words in Urdu | Vocabulary for kids",
+     "short": false,
+     "author": "We The Masti Kids"
+    },
+    {
+     "id": "ZwOqkeEOkGU",
+     "title": "Outside the House | Urdu Vocabulary for kids | Ghar Kay Bahar",
+     "short": false,
+     "author": "We The Masti Kids"
+    },
+    {
+     "id": "P_0k9Aa_mDc",
+     "title": "Learn New Urdu Words for Kids | Aasaan Urdu Alfaaz  | Pehlay Alfaaz | Urdu Vocabulary",
+     "short": false,
+     "author": "We The Masti Kids"
+    }
+   ]
+  },
+  {
+   "name": "Brightly Storytime",
+   "handle": "@BrightlyStorytime",
+   "url": "https://www.youtube.com/@BrightlyStorytime",
+   "categories": [
+    "stories-read-aloud"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Ms. Linda reads full-length picture books aloud with the pages on screen, new videos weekly.",
+   "caution": "Includes licensed characters (Bluey, Grinch) and some live streams; US voice.",
+   "videos": [
+    {
+     "id": "zSnvPXL2Kp0",
+     "title": "👭🇫🇷 MADELINE - Read Aloud Picture Book | Brightly Storytime",
+     "short": false,
+     "author": "Brightly Storytime"
+    },
+    {
+     "id": "FSxlsT9aXB0",
+     "title": "⭐️ BRAVE - Read Aloud with Ms. Linda | Brightly Storytime",
+     "short": false,
+     "author": "Brightly Storytime"
+    },
+    {
+     "id": "IaOZ1B5kChQ",
+     "title": "🐭 THE DAY BELL FOUND HER SOUND - Read Aloud with Ms. Linda | Brightly Storytime",
+     "short": false,
+     "author": "Brightly Storytime"
+    },
+    {
+     "id": "QYWodTneq-Q",
+     "title": "The Snowy Day - Read Aloud Picture Book | Brightly Storytime",
+     "short": false,
+     "author": "Brightly Storytime"
+    },
+    {
+     "id": "2OIz4MabKhM",
+     "title": "Llama Llama Back to School - Read Aloud Picture Book | Brightly Storytime",
+     "short": false,
+     "author": "Brightly Storytime"
+    }
+   ]
+  },
+  {
+   "name": "CBeebies",
+   "handle": "@cbeebies",
+   "url": "https://www.youtube.com/@cbeebies",
+   "categories": [
+    "stories-read-aloud",
+    "reading-phonics"
+   ],
+   "ages": [
+    "3-5"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "BBC's official preschool channel: weekly celebrity Bedtime Stories read-alongs and Alphablocks phonics clips.",
+   "caution": "Broad channel with many shows; pick bedtime stories and phonics only.",
+   "videos": [
+    {
+     "id": "XMGOJhbnMXk",
+     "title": "Chris Hemsworth Bedtime Story | CBeebies | #ReadAlong",
+     "short": false,
+     "author": "CBeebies"
+    },
+    {
+     "id": "5n1l7MF4FOg",
+     "title": "Bedtime Stories | Josh Widdicombe reads Alan's Big, Scary Teeth | CBeebies",
+     "short": false,
+     "author": "CBeebies"
+    },
+    {
+     "id": "o1A8aWBbcvw",
+     "title": "Alphablocks: Pink Ink 🎨✍️  | Fun Phonics & Spelling for Kids | CBeebies",
+     "short": false,
+     "author": "CBeebies"
+    },
+    {
+     "id": "tchr5wZvBtg",
+     "title": "Alphablocks Party Fun! Learn the Word “Hats” 🎈 | CBeebies Phonics for Kids | CBeebies",
+     "short": false,
+     "author": "CBeebies"
+    }
+   ]
+  },
+  {
+   "name": "Reading Rainbow (Official)",
+   "handle": "@ReadingRainbowOfficial",
+   "url": "https://www.youtube.com/@ReadingRainbowOfficial",
+   "categories": [
+    "stories-read-aloud"
+   ],
+   "ages": [
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Official clips from the award-winning PBS series hosted by LeVar Burton that introduces books through stories and field trips.",
+   "caution": "Only a few official clips verified; vintage production.",
+   "videos": [
+    {
+     "id": "706aYqaro9M",
+     "title": "Fairytales - Classic Reading Rainbow",
+     "short": false,
+     "author": "Reading Rainbow (Official)"
+    },
+    {
+     "id": "cPZtuPyXRfw",
+     "title": "Pete Seeger Reads 'Abiyoyo' on Reading Rainbow",
+     "short": false,
+     "author": "Reading Rainbow (Official)"
+    }
+   ]
+  },
+  {
+   "name": "Storyline Online",
+   "handle": "@StorylineOnline",
+   "url": "https://www.youtube.com/@StorylineOnline",
+   "categories": [
+    "stories-read-aloud"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "SAG-AFTRA Foundation's literacy program: actors read picture books aloud with illustration animation, plus activity guides.",
+   "caution": "US-centric; check book themes per age.",
+   "videos": [
+    {
+     "id": "cutROw_NJvE",
+     "title": "'A Tale of Two Beasts' read by Sarah Silverman",
+     "short": false,
+     "author": "StorylineOnline"
+    },
+    {
+     "id": "P2PvXbVvqCc",
+     "title": "'The Mess That We Made' read by Kathryn Hahn",
+     "short": false,
+     "author": "StorylineOnline"
+    },
+    {
+     "id": "To07TjBnrNY",
+     "title": "'Maddi's Fridge' read by Jennifer Garner",
+     "short": false,
+     "author": "StorylineOnline"
+    }
+   ]
+  },
+  {
+   "name": "Art for Kids Hub",
+   "handle": "@artforkidshub",
+   "url": "https://www.youtube.com/@artforkidshub",
+   "categories": [
+    "art-making"
+   ],
+   "ages": [
+    "3-5",
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Family-run step-by-step drawing channel by Rob and his family: each lesson needs only paper, a black marker and colours.",
+   "caution": "Many lessons draw licensed cartoon characters; ads and sponsor mentions appear.",
+   "videos": [
+    {
+     "id": "Vs9YUUhBQGg",
+     "title": "How To Draw A Panda",
+     "short": false,
+     "author": "Art for Kids Hub"
+    },
+    {
+     "id": "vD9jEFEEzgQ",
+     "title": "How To Draw A Turtle (Cartoon Turtle)",
+     "short": false,
+     "author": "Art for Kids Hub"
+    },
+    {
+     "id": "x0e3EPHda2c",
+     "title": "How To Draw Our Art For Kids Hub Logo",
+     "short": false,
+     "author": "Art for Kids Hub"
+    },
+    {
+     "id": "7O3zEX5Wcws",
+     "title": "Art Supplies We Love Using",
+     "short": false,
+     "author": "Art for Kids Hub"
+    },
+    {
+     "id": "w6UR03JJl-4",
+     "title": "Favorite Fall Art Lessons For Kids - Art For Kids Hub",
+     "short": false,
+     "author": "Art for Kids Hub"
+    }
+   ]
+  },
+  {
+   "name": "Art Projects for Kids",
+   "handle": "@easyartprojectsforkids",
+   "url": "https://www.youtube.com/@easyartprojectsforkids",
+   "categories": [
+    "art-making"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Kathy Barbro's art-teacher channel with step-by-step draw and paint lessons (sailboat, pagoda, crab, Magritte-style).",
+   "caution": "Some lessons are recorded live and run long; a few lessons draw pop-culture characters.",
+   "videos": [
+    {
+     "id": "B6AEZvKSwoQ",
+     "title": "How to Draw a Sailboat",
+     "short": false,
+     "author": "Art Projects for Kids"
+    },
+    {
+     "id": "p2qRLUyBAQw",
+     "title": "How to Draw a Pagoda",
+     "short": false,
+     "author": "Art Projects for Kids"
+    },
+    {
+     "id": "nfAiR1E3EFA",
+     "title": "How to Draw a Crab Tutorial Video for Kids",
+     "short": false,
+     "author": "Art Projects for Kids"
+    },
+    {
+     "id": "c8A7TuLuW4k",
+     "title": "How to Draw like Magritte",
+     "short": false,
+     "author": "Art Projects for Kids"
+    },
+    {
+     "id": "e-qDfK80wS4",
+     "title": "How to Paint a Pumpkin",
+     "short": false,
+     "author": "Art Projects for Kids"
+    }
+   ]
+  },
+  {
+   "name": "Kylee Makes It",
+   "handle": "@KyleeMakesIt",
+   "url": "https://www.youtube.com/@KyleeMakesIt",
+   "categories": [
+    "art-making"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Art videos for preschool to early elementary built around national arts standards: clay, collage, books, face painting, op art, with free lesson plans on the site.",
+   "caution": "Small independent producer; US teaching style.",
+   "videos": [
+    {
+     "id": "c4cHbbn9kCE",
+     "title": "Kylee Makes A Collage | Art Video for Kids Using Household Items to Explore Texture & Make A Collage",
+     "short": false,
+     "author": "Kylee Makes It - Art Videos for Kids"
+    },
+    {
+     "id": "9brZg84hLsA",
+     "title": "Kylee Makes Op Art - Video for Kids - Optical Art Movement - Easy Illusion Drawings - Magic Eye Art",
+     "short": false,
+     "author": "Kylee Makes It - Art Videos for Kids"
+    },
+    {
+     "id": "kRPHOBgY-YE",
+     "title": "Kylee Makes a Book | Art Video for Kids! Learn to Write & Illustrate a Story and Build & Bind a Book",
+     "short": false,
+     "author": "Kylee Makes It - Art Videos for Kids"
+    },
+    {
+     "id": "r64QytHLMpc",
+     "title": "How to Draw Mars! | Kylee Draws the Planet Mars - Easy Drawing the Planets Videos for Kids",
+     "short": false,
+     "author": "Kylee Makes It - Art Videos for Kids"
+    },
+    {
+     "id": "_kynZg0jtto",
+     "title": "Animal Sculptures for Kids | Clay, Polymer Clay, Paper, and Plaster Animals for Kids to Create!",
+     "short": false,
+     "author": "Kylee Makes It - Art Videos for Kids"
+    },
+    {
+     "id": "YOpz3CYZzOs",
+     "title": "Kylee Makes the Alphabet | Phonics Video for Kids, Learn the ABCs & Letter Sounds | Alphabet Phonics",
+     "short": false,
+     "author": "Kylee Makes It - Art Videos for Kids"
+    }
+   ]
+  },
+  {
+   "name": "Mark Kistler",
+   "handle": "@MarkKistlerOfficial",
+   "url": "https://www.youtube.com/@MarkKistlerOfficial",
+   "categories": [
+    "art-making"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Veteran TV art teacher known for the Draw Squad: teaches 3-D drawing with one short daily practice, on live sessions.",
+   "caution": "Live-stream recordings are long, with chat chatter; full on-demand lessons are on a paid site.",
+   "videos": [
+    {
+     "id": "eoQDvUS6mGY",
+     "title": "Mark Kistler Live Intro One Drawing Every Day No Matter What!",
+     "short": false,
+     "author": "Mark Kistler"
+    },
+    {
+     "id": "6tk3_3H_KTo",
+     "title": "Mark Kistler Live Daily Drawing Lessons! Let's draw MORE  3-D Letters!",
+     "short": false,
+     "author": "Mark Kistler"
+    },
+    {
+     "id": "8v7197A76r0",
+     "title": "Live with Mark Kistler - Drawing Session Mar. 27",
+     "short": false,
+     "author": "Mark Kistler"
+    }
+   ]
+  },
+  {
+   "name": "Red Ted Art (Maggy Woodley)",
+   "handle": "@redtedart",
+   "url": "https://www.youtube.com/@redtedart",
+   "categories": [
+    "art-making"
+   ],
+   "ages": [
+    "3-5",
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Maggy Woodley's craft channel: low-cost paper, nature, recycled and yarn crafts with everyday materials, designed for families.",
+   "caution": "Younger children need an adult for cutting; some seasonal items and a book promotion.",
+   "videos": [
+    {
+     "id": "ColSOemCsSc",
+     "title": "Great Craft Ideas - Welcome to Red Ted Art",
+     "short": false,
+     "author": "Red Ted Art (Maggy Woodley)"
+    },
+    {
+     "id": "KiCMY2QGYLw",
+     "title": "3d Bee Pop Up card - Learn how to make an easy Pop Up Card - Red Ted Art",
+     "short": false,
+     "author": "Red Ted Art (Maggy Woodley)"
+    },
+    {
+     "id": "KX7oK_Yk_OI",
+     "title": "Easy Rudolph Ornament DIY (no printables) - Paper Crafts - DIY Christmas Ornaments from Paper",
+     "short": false,
+     "author": "Red Ted Art (Maggy Woodley)"
+    },
+    {
+     "id": "Gs19M7C193M",
+     "title": "60 Easy Paper Projects - The new Red Ted Art Craft Book for Kids",
+     "short": false,
+     "author": "Red Ted Art (Maggy Woodley)"
+    }
+   ]
+  },
+  {
+   "name": "Tate Kids",
+   "handle": "@TateKids",
+   "url": "https://www.youtube.com/@TateKids",
+   "categories": [
+    "art-making",
+    "history-world"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Tate museum's kids channel: films about art and artists plus how-to-make-art projects inspired by named artists (cardboard sculpture, geometry drawing, body prints).",
+   "caution": "Some films assume an adult helps with materials; modern-art references suit 7 and up.",
+   "videos": [
+    {
+     "id": "00xeypmHMbg",
+     "title": "How to Make Art Using a Cardboard Box | Tate Kids",
+     "short": false,
+     "author": "Tate Kids"
+    },
+    {
+     "id": "9PV6htns_xA",
+     "title": "How to Make Art that Moves | Tate Kids",
+     "short": false,
+     "author": "Tate Kids"
+    },
+    {
+     "id": "1sfZ2gPGOW4",
+     "title": "How to Make Geometry Art | Tate Kids",
+     "short": false,
+     "author": "Tate Kids"
+    },
+    {
+     "id": "uEI3clnsyyU",
+     "title": "How to Make a Paper Sculpture | Tate Kids",
+     "short": false,
+     "author": "Tate Kids"
+    },
+    {
+     "id": "98Mp2NCF1mU",
+     "title": "How to Make a Cardboard Box Sculpture | Tate Kids",
+     "short": false,
+     "author": "Tate Kids"
+    },
+    {
+     "id": "I2CbIcl14vQ",
+     "title": "How to Make a Sensory Sculpture | Tate Kids",
+     "short": false,
+     "author": "Tate Kids"
+    }
+   ]
+  },
+  {
+   "name": "Hap Palmer",
+   "handle": "@HapPalmerTunes",
+   "url": "https://www.youtube.com/@HapPalmerTunes",
+   "categories": [
+    "music-movement"
+   ],
+   "ages": [
+    "3-5"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Hap Palmer's activity songs for motor skills and early learning, as videos of his classic movement songs.",
+   "caution": "Only two videos verified; older animation style; Witches Brew is seasonal.",
+   "videos": [
+    {
+     "id": "Vs1sSZbFX3A",
+     "title": "Get Up and Move (complete) - by Hap Palmer",
+     "short": false,
+     "author": "Hap Palmer"
+    },
+    {
+     "id": "HeYLDllAhhs",
+     "title": "Witches Brew (animated) - by Hap palmer",
+     "short": false,
+     "author": "Hap Palmer"
+    }
+   ]
+  },
+  {
+   "name": "Hoffman Academy",
+   "handle": "@Hoffmanacademy",
+   "url": "https://www.youtube.com/@Hoffmanacademy",
+   "categories": [
+    "music-movement"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Joseph Hoffman's free piano course in numbered units: posture, first song, rhythm, Mary Had a Little Lamb, Ode to Joy.",
+   "caution": "Full course and sheet music are on a paid site; best with a keyboard in front of the child.",
+   "videos": [
+    {
+     "id": "AQRagZY760w",
+     "title": "First Piano Lesson for Kids | Fun & Easy for Beginners",
+     "short": false,
+     "author": "Hoffman Academy"
+    },
+    {
+     "id": "nkat_zZ3A4I",
+     "title": "How to Improvise on Piano with Hot Cross Buns",
+     "short": false,
+     "author": "Hoffman Academy"
+    },
+    {
+     "id": "mQ_MS9N4kKE",
+     "title": "How to Play D Journey | Piano Lesson",
+     "short": false,
+     "author": "Hoffman Academy"
+    },
+    {
+     "id": "Wl8R4XQ0-18",
+     "title": "Mary Had a Little Lamb | Piano Lesson",
+     "short": false,
+     "author": "Hoffman Academy"
+    },
+    {
+     "id": "NDe9tdHeS1U",
+     "title": "How to Play \"Ode to Joy\" on Piano | Piano Lesson",
+     "short": false,
+     "author": "Hoffman Academy"
+    }
+   ]
+  },
+  {
+   "name": "Leonard Bernstein",
+   "handle": "@LeonardBernsteinOfficial",
+   "url": "https://www.youtube.com/@LeonardBernsteinOfficial",
+   "categories": [
+    "music-movement",
+    "history-world"
+   ],
+   "ages": [
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Official Leonard Bernstein Office uploads of the New York Philharmonic Young People's Concerts (1958 to 1972), explaining music with live orchestra demonstrations.",
+   "caution": "Archive TV from the 1950s and 60s, long (about an hour each), best for older kids.",
+   "videos": [
+    {
+     "id": "9VV19E_QBmo",
+     "title": "Young People's Concert: \"What Does Music Mean?\" / Bernstein · New York Philharmonic",
+     "short": false,
+     "author": "Leonard Bernstein"
+    },
+    {
+     "id": "frFOmtH81xo",
+     "title": "Young People's Concert: \"Humor in Music\" / Bernstein · New York Philharmonic",
+     "short": false,
+     "author": "Leonard Bernstein"
+    },
+    {
+     "id": "2jRdXx9yanw",
+     "title": "Young People's Concert: \"What Makes Music Symphonic?\" / Bernstein · New York Philharmonic",
+     "short": false,
+     "author": "Leonard Bernstein"
+    },
+    {
+     "id": "hr2hxxP37oA",
+     "title": "Young People's Concert: \"What is Impressionism?\" / Bernstein · New York Philharmonic",
+     "short": false,
+     "author": "Leonard Bernstein"
+    },
+    {
+     "id": "Nan4ikAA8CI",
+     "title": "Young People's Concert: \"Unusual Instruments\" / Bernstein · New York Philharmonic",
+     "short": false,
+     "author": "Leonard Bernstein"
+    },
+    {
+     "id": "sR4LwtIf1g8",
+     "title": "Young People's Concert: \"The Anatomy of a Symphony Orchestra\" / Bernstein · New York Philharmonic",
+     "short": false,
+     "author": "Leonard Bernstein"
+    }
+   ]
+  },
+  {
+   "name": "Maestro Classics",
+   "handle": "@maestroclassics",
+   "url": "https://www.youtube.com/@maestroclassics",
+   "categories": [
+    "music-movement",
+    "stories-read-aloud"
+   ],
+   "ages": [
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Conductor Stephen Simon's Stories in Music series, recorded with the London Philharmonic (Peter and the Wolf, Swan Lake, Carnival of the Animals).",
+   "caution": "Channel is mostly previews and short talks, so the full recordings are sold elsewhere.",
+   "videos": [
+    {
+     "id": "LnNdgKhZ74c",
+     "title": "Maestro Classics with Stephen Simon",
+     "short": false,
+     "author": "Maestro Classics"
+    },
+    {
+     "id": "zcRPzb8V5qg",
+     "title": "The Story of Swan Lake",
+     "short": false,
+     "author": "Maestro Classics"
+    },
+    {
+     "id": "JyrvAT1ZFZU",
+     "title": "Maestro Classics",
+     "short": false,
+     "author": "Maestro Classics"
+    }
+   ]
+  },
+  {
+   "name": "The Singing Walrus",
+   "handle": "@Thesingingwalrus",
+   "url": "https://www.youtube.com/@Thesingingwalrus",
+   "categories": [
+    "music-movement",
+    "english-language"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Teachers and musicians make English songs with on-screen lyrics for colours, food, clothes and action words; aimed at learners of English.",
+   "caution": "Simple animation; some videos have high repeat counts.",
+   "videos": [
+    {
+     "id": "MVRxGb33-oQ",
+     "title": "Colors Song for Kids | Primary Colors for Children | The Singing Walrus",
+     "short": false,
+     "author": "The Singing Walrus - English Songs For Kids"
+    },
+    {
+     "id": "b3PqGgRLlEM",
+     "title": "Colors Song for Kids (with lyrics) | The Singing Walrus",
+     "short": false,
+     "author": "The Singing Walrus - English Songs For Kids"
+    },
+    {
+     "id": "KDE6i_ZZkFU",
+     "title": "Get Dressed for the Day Song | The Singing Walrus",
+     "short": false,
+     "author": "The Singing Walrus - English Songs For Kids"
+    },
+    {
+     "id": "RE5tvaveVak",
+     "title": "Vegetable Song | Songs for kids | The Singing Walrus",
+     "short": false,
+     "author": "The Singing Walrus - English Songs For Kids"
+    },
+    {
+     "id": "ZiOSzuXjDD0",
+     "title": "So Many Colors, So Many Shapes | Diversity Song | The Singing Walrus",
+     "short": false,
+     "author": "The Singing Walrus - English Songs For Kids"
+    }
+   ]
+  },
+  {
+   "name": "BBC Teach",
+   "handle": "@bbcteach",
+   "url": "https://www.youtube.com/@bbcteach",
+   "categories": [
+    "history-world"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "BBC's teacher channel (BBC Bitesize for Teachers); curriculum-based KS2 history dramas and explainers such as Ancient Egypt and Vikings, each with teacher notes.",
+   "caution": "UK curriculum framing; some clips are older.",
+   "videos": [
+    {
+     "id": "quIjo6P9DQE",
+     "title": "Ancient Egypt: Society and culture | History | BBC Teach",
+     "short": false,
+     "author": "BBC Bitesize for Teachers"
+    },
+    {
+     "id": "DklFWjDJMzA",
+     "title": "Ancient Egypt: Pyramids | History | BBC Teach",
+     "short": false,
+     "author": "BBC Bitesize for Teachers"
+    },
+    {
+     "id": "PjURqStIXII",
+     "title": "Ancient Egypt: Gods and goddesses | History | BBC Teach",
+     "short": false,
+     "author": "BBC Bitesize for Teachers"
+    },
+    {
+     "id": "dp0CKZosnaM",
+     "title": "Ancient Egypt: King Tutankhamun | History | BBC Teach",
+     "short": false,
+     "author": "BBC Bitesize for Teachers"
+    },
+    {
+     "id": "W0mAzYBugCc",
+     "title": "Ancient Egypt: The River Nile | History | BBC Teach",
+     "short": false,
+     "author": "BBC Bitesize for Teachers"
+    },
+    {
+     "id": "X0QnGvl3rJo",
+     "title": "Life in the Time of the Vikings | The Story of Britain | BBC Teach",
+     "short": false,
+     "author": "BBC Bitesize for Teachers"
+    }
+   ]
+  },
+  {
+   "name": "Horrible Histories",
+   "handle": "@HorribleHistoriesOfficial",
+   "url": "https://www.youtube.com/@HorribleHistoriesOfficial",
+   "categories": [
+    "history-world"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "BBC Studios official channel for the CBBC series; comic sketches and songs on real history from Romans to Victorians.",
+   "caution": "Gross-out and comic violence humour; mostly compilations; ads.",
+   "videos": [
+    {
+     "id": "B7nPZGJndZ0",
+     "title": "Horrors of History 😱 | History's Worst Moments | Horrible Histories Official",
+     "short": false,
+     "author": "Horrible Histories"
+    },
+    {
+     "id": "Px-FQSy6pcE",
+     "title": "Woeful Wars of History | Horrible Histories Official",
+     "short": false,
+     "author": "Horrible Histories"
+    },
+    {
+     "id": "WG8bd34TLEw",
+     "title": "Best Stories! 📖 | Horrible Histories",
+     "short": false,
+     "author": "Horrible Histories"
+    },
+    {
+     "id": "39lKsXyUlE4",
+     "title": "Best of Horrible Histories | 15TH ANNIVERSARY SPECIAL | Horrible Histories",
+     "short": false,
+     "author": "Horrible Histories"
+    }
+   ]
+  },
+  {
+   "name": "Learn Bright",
+   "handle": "@LearnBright",
+   "url": "https://www.youtube.com/@LearnBright",
+   "categories": [
+    "history-world"
+   ],
+   "ages": [
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Educational publisher; plain narrated overviews of Ancient Egypt, Greece and Rome for kids.",
+   "caution": "Slide and stock-image style, narration is flat; a weaker pick than the others.",
+   "videos": [
+    {
+     "id": "zYxC14pCaJ0",
+     "title": "Ancient Egypt for Kids | Learn the History of Ancient Egypt",
+     "short": false,
+     "author": "Learn Bright"
+    },
+    {
+     "id": "Wo0KujQEJ_s",
+     "title": "Ancient Rome for Kids | Learn all about the History of the Roman Empire for Kids",
+     "short": false,
+     "author": "Learn Bright"
+    },
+    {
+     "id": "RchSJSJAbc0",
+     "title": "Ancient Greece for Kids | Learn all Ancient Greek history with this fun overview",
+     "short": false,
+     "author": "Learn Bright"
+    },
+    {
+     "id": "Bfkp1QMhq-E",
+     "title": "Ancient Greece | Learn the History and Facts about Ancient Greece for Kids",
+     "short": false,
+     "author": "Learn Bright"
+    }
+   ]
+  },
+  {
+   "name": "Smile and Learn - English",
+   "handle": "@SmileandLearnEnglish",
+   "url": "https://www.youtube.com/@SmileandLearnEnglish",
+   "categories": [
+    "history-world",
+    "yoga-calm"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Educational app studio; cartoon history overviews (Egypt, Greece, Rome, Middle Ages) and a relaxation and breathing video for kids.",
+   "caution": "Spanish ed-tech studio; simple cartoon depth only; some ads.",
+   "videos": [
+    {
+     "id": "IZMhg3kNFTU",
+     "title": "Ancient Greece, Egypt, and Rome 🏺🌍 HISTORY for Kids",
+     "short": false,
+     "author": "Smile and Learn - English"
+    },
+    {
+     "id": "KFojGxkCKJI",
+     "title": "HISTORY for Kids! 🏰 Prehistory, Middle Ages, and Ancient Egypt 🏺14 Min. Compilation 🔥",
+     "short": false,
+     "author": "Smile and Learn - English"
+    },
+    {
+     "id": "P7Gp7PUOFtA",
+     "title": "Ancient Egyptian Adventure - History for Kids",
+     "short": false,
+     "author": "Smile and Learn - English"
+    },
+    {
+     "id": "cNfXu024ZTA",
+     "title": "🧘‍♀️ RELAXATION, BREATHING, and MINDFULNESS for Kids 🌬️ SELF-REGULATION for Kids 💆",
+     "short": false,
+     "author": "Smile and Learn - English"
+    }
+   ]
+  },
+  {
+   "name": "TED-Ed",
+   "handle": "@TEDEd",
+   "url": "https://www.youtube.com/@TEDEd",
+   "categories": [
+    "history-world"
+   ],
+   "ages": [
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "TED's educational animation studio; short animated history lessons (e.g. History vs. series, history through the eyes of a chicken or potato) with quizzes on ed.ted.com.",
+   "caution": "Aimed at older kids and teens; pick lessons individually, some topics are mature.",
+   "videos": [
+    {
+     "id": "KsuesiVJgtI",
+     "title": "History through the eyes of a chicken - Chris A. Kniesly",
+     "short": false,
+     "author": "TED-Ed"
+    },
+    {
+     "id": "xROmDsULcLE",
+     "title": "History through the eyes of the potato - Leo Bear-McGuinness",
+     "short": false,
+     "author": "TED-Ed"
+    },
+    {
+     "id": "QrcmojhFmzY",
+     "title": "History vs. Augustus - Peta Greenfield & Alex Gendler",
+     "short": false,
+     "author": "TED-Ed"
+    },
+    {
+     "id": "xdZcqAss92w",
+     "title": "History vs. Henry VIII - Mark Robinson and Alex Gendler",
+     "short": false,
+     "author": "TED-Ed"
+    }
+   ]
+  },
+  {
+   "name": "Code.org (channel title now CodeAI)",
+   "handle": "@codeorg",
+   "url": "https://www.youtube.com/@codeorg",
+   "categories": [
+    "coding-tech"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Education nonprofit Code.org (channel now named CodeAI): How Computers Work series and unplugged algorithm activities.",
+   "caution": "Channel name shows CodeAI; some videos are Hour of Code promos.",
+   "videos": [
+    {
+     "id": "OAx_6-wdslM",
+     "title": "Introducing How Computers Work",
+     "short": false,
+     "author": "CodeAI"
+    },
+    {
+     "id": "USCBCmwMCDA",
+     "title": "How Computers Work: Binary & Data",
+     "short": false,
+     "author": "CodeAI"
+    },
+    {
+     "id": "ZoqMiFKspAA",
+     "title": "How Computers Work: Circuits & Logic",
+     "short": false,
+     "author": "CodeAI"
+    },
+    {
+     "id": "DKGZlaPlVLY",
+     "title": "How Computers Work: CPU, Memory, Input & Output",
+     "short": false,
+     "author": "CodeAI"
+    },
+    {
+     "id": "AWqo8Gxtrjs",
+     "title": "Unplugged - Real-Life Algorithms: Paper Airplanes",
+     "short": false,
+     "author": "CodeAI"
+    },
+    {
+     "id": "Y_paSrH2ffw",
+     "title": "Unplugged - Graph Paper Programming",
+     "short": false,
+     "author": "CodeAI"
+    }
+   ]
+  },
+  {
+   "name": "griffpatch",
+   "handle": "@griffpatch",
+   "url": "https://www.youtube.com/@griffpatch",
+   "categories": [
+    "coding-tech"
+   ],
+   "ages": [
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Well-known Scratch educator; step-by-step game tutorials (platformer, raycaster) in Scratch.",
+   "caution": "Independent creator; some tutorials are long and advanced; also sells an academy.",
+   "videos": [
+    {
+     "id": "D16hTnDGweo",
+     "title": "Code a Platformer Game | 1. The Basics",
+     "short": false,
+     "author": "griffpatch"
+    },
+    {
+     "id": "HdFxavSE9H8",
+     "title": "Code a Platformer Game | 2. Next Level",
+     "short": false,
+     "author": "griffpatch"
+    },
+    {
+     "id": "htajGuOkwu8",
+     "title": "Top 10 Scratch Game Tutorials by Griffpatch",
+     "short": false,
+     "author": "griffpatch"
+    },
+    {
+     "id": "M1c5TcdITVs",
+     "title": "Let's make the best 3D Game in Scratch! | Raycaster Tutorial",
+     "short": false,
+     "author": "griffpatch"
+    }
+   ]
+  },
+  {
+   "name": "Raspberry Pi Foundation",
+   "handle": "@RaspberryPiFoundation",
+   "url": "https://www.youtube.com/@RaspberryPiFoundation",
+   "categories": [
+    "coding-tech"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "UK educational charity; Digital Making at Home live code-alongs and Scratch starter videos for children aged about 7 and up.",
+   "caution": "Part of the channel is for parents and teachers; only two videos verified; UK school framing.",
+   "videos": [
+    {
+     "id": "48n5lIchoDk",
+     "title": "Parents' introduction to the Scratch programming language | Parent support tutorial",
+     "short": false,
+     "author": "Raspberry Pi Foundation"
+    },
+    {
+     "id": "m6By70PqVbc",
+     "title": "Coding for kids: Get started with Scratch | Digital Making at Home LIVE",
+     "short": false,
+     "author": "Raspberry Pi Foundation"
+    }
+   ]
+  },
+  {
+   "name": "Scratch Team",
+   "handle": "@ScratchTeam",
+   "url": "https://www.youtube.com/@ScratchTeam",
+   "categories": [
+    "coding-tech"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Official channel of the Scratch project at MIT Media Lab's Lifelong Kindergarten group; live create-along sessions and game-design lessons in the free Scratch editor.",
+   "caution": "Some episodes are live-stream recordings and run long; check that a child can follow with a parent.",
+   "videos": [
+    {
+     "id": "jEDbpRDDYNE",
+     "title": "Level Up with Scratch: Super-Charge Your Game Design",
+     "short": false,
+     "author": "Scratch Team"
+    },
+    {
+     "id": "YpTPKiPN9G4",
+     "title": "Create a Story! Create-Along LIVE: Let's make Scratch projects together!",
+     "short": false,
+     "author": "Scratch Team"
+    },
+    {
+     "id": "IGDCZGfj_cQ",
+     "title": "Create-Along LIVE! Let's make Scratch projects together!",
+     "short": false,
+     "author": "Scratch Team"
+    }
+   ]
+  },
+  {
+   "name": "Daniel Tiger's Neighbourhood",
+   "handle": "@DanielTigersNeighbourhood",
+   "url": "https://www.youtube.com/@DanielTigersNeighbourhood",
+   "categories": [
+    "life-skills-feelings"
+   ],
+   "ages": [
+    "3-5"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Daniel Tiger's Neighborhood (Fred Rogers Productions) clips: songs and stories for handling anger and other big feelings.",
+   "caution": "The channel title shows Scholastic, not Fred Rogers Productions, so the owner could not be confirmed; videos are show clips; some are compilations.",
+   "videos": [
+    {
+     "id": "wTbRfloQJqc",
+     "title": "Daniel Tiger - 🎶 What Do You Do With the Mad That You Feel? 🎶",
+     "short": false,
+     "author": "Daniel Tiger's Neighbourhood - Scholastic"
+    },
+    {
+     "id": "076tLel7068",
+     "title": "Katerina Gets Mad & Learns How to Calm Down | Daniel Tiger",
+     "short": false,
+     "author": "Daniel Tiger's Neighbourhood - Scholastic"
+    },
+    {
+     "id": "B037sQG1jS0",
+     "title": "Daniel Tiger 😾 Getting Mad 💢 Learn How To Deal With the Way You Feel 😠 Clip Compilation for Kids",
+     "short": false,
+     "author": "Daniel Tiger's Neighbourhood - Scholastic"
+    }
+   ]
+  },
+  {
+   "name": "Mister Rogers' Neighborhood",
+   "handle": "@MisterRogersNeighborhood",
+   "url": "https://www.youtube.com/@MisterRogersNeighborhood",
+   "categories": [
+    "life-skills-feelings"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Official channel of the classic PBS series by Fred Rogers; slow gentle songs and clips on feelings, fear and kindness.",
+   "caution": "1960s-90s production pace; Make-Believe witch segments may unsettle some young kids; videos may be set private at times.",
+   "videos": [
+    {
+     "id": "UF5ZTeFdx_U",
+     "title": "\"What Do You Do With the Mad That You Feel?\" | Song | Mister Rogers’ Neighborhood",
+     "short": false,
+     "author": "Mister Rogers’ Neighborhood"
+    },
+    {
+     "id": "UVuEGLQvAjU",
+     "title": "\"It's You I Like\" | Song | Mister Rogers’ Neighborhood",
+     "short": false,
+     "author": "Mister Rogers’ Neighborhood"
+    },
+    {
+     "id": "KCYkAcGmNEk",
+     "title": "Feeling Afraid after a Scary Story | Mister Rogers’ Neighborhood",
+     "short": false,
+     "author": "Mister Rogers’ Neighborhood"
+    },
+    {
+     "id": "HGgS55Zo63k",
+     "title": "Being Afraid | Mister Rogers' Neighborhood",
+     "short": false,
+     "author": "Mister Rogers’ Neighborhood"
+    },
+    {
+     "id": "dfyGX7VzimQ",
+     "title": "The Sad Monster Ballet | Mister Rogers' Neighborhood",
+     "short": false,
+     "author": "Mister Rogers’ Neighborhood"
+    }
+   ]
+  },
+  {
+   "name": "UNICEF",
+   "handle": "@UNICEF",
+   "url": "https://www.youtube.com/@UNICEF",
+   "categories": [
+    "life-skills-feelings"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "UN children's agency; handwashing how-to and Global Handwashing Dance.",
+   "caution": "Only two handwashing videos checked; rest of the channel is not kids content.",
+   "videos": [
+    {
+     "id": "825gGELjB98",
+     "title": "Do the Global Handwashing Dance! | UNICEF",
+     "short": false,
+     "author": "UNICEF"
+    },
+    {
+     "id": "uTkYMDdbNUE",
+     "title": "How to wash your hands | UNICEF",
+     "short": false,
+     "author": "UNICEF"
+    }
+   ]
+  },
+  {
+   "name": "Cosmic Kids Yoga",
+   "handle": "@CosmicKidsYoga",
+   "url": "https://www.youtube.com/@CosmicKidsYoga",
+   "categories": [
+    "yoga-calm",
+    "music-movement"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Jaime's story-led yoga adventures that move children through poses with a narrated tale, plus calm Zen Den sessions.",
+   "caution": "Some adventures are based on films and games (Moana, Harry Potter); ads on free videos.",
+   "videos": [
+    {
+     "id": "KAT5NiWHFIU",
+     "title": "We're Going on a Bear Hunt | A Cosmic Kids Yoga Adventure!",
+     "short": false,
+     "author": "Cosmic Kids Yoga"
+    },
+    {
+     "id": "LhYtcadR9nw",
+     "title": "Squish the Fish | Yoga for Kids! A Cosmic Kids Yoga Adventure",
+     "short": false,
+     "author": "Cosmic Kids Yoga"
+    },
+    {
+     "id": "40SZl84Lr7A",
+     "title": "Betsy the Banana | A Cosmic Kids Yoga Adventure!",
+     "short": false,
+     "author": "Cosmic Kids Yoga"
+    },
+    {
+     "id": "TY8xx7c6_z0",
+     "title": "Frank The Frog | A Cosmic Kids Yoga Adventure!",
+     "short": false,
+     "author": "Cosmic Kids Yoga"
+    },
+    {
+     "id": "4kNXAH8GiLs",
+     "title": "A Special BEDTIME Yoga Adventure! 🌙 #kidsyoga #shorts",
+     "short": true,
+     "author": "Cosmic Kids Yoga"
+    },
+    {
+     "id": "NVqEAGrxhmM",
+     "title": "World Book Day! 📚 Try a yoga story based on a favourite kids book! #shorts #worldbookday #kidsbooks",
+     "short": true,
+     "author": "Cosmic Kids Yoga"
+    }
+   ]
+  },
+  {
+   "name": "GoNoodle",
+   "handle": "@GoNoodle",
+   "url": "https://www.youtube.com/@GoNoodle",
+   "categories": [
+    "yoga-calm",
+    "music-movement"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Classroom movement brand; Flow series of guided breathing and meditation for kids.",
+   "caution": "US classroom brand; most of the channel is high-energy dance, pick the Flow videos.",
+   "videos": [
+    {
+     "id": "ixeuFRqzlNk",
+     "title": "Swirling | Meditation for Kids | GoNoodle",
+     "short": false,
+     "author": "GoNoodle | Get Moving"
+    },
+    {
+     "id": "jp7B7CEqRYk",
+     "title": "Let's Unwind | Flow | Meditation For Kids | GoNoodle",
+     "short": false,
+     "author": "GoNoodle | Get Moving"
+    },
+    {
+     "id": "bRkILioT_NA",
+     "title": "Learn To Bring Down Stress | Guided Meditiation For Kids | Breathing Exercises | GoNoodle",
+     "short": false,
+     "author": "GoNoodle | Get Moving"
+    }
+   ]
+  },
+  {
+   "name": "Kids Yoga Stories",
+   "handle": "@KidsYogaStories",
+   "url": "https://www.youtube.com/@KidsYogaStories",
+   "categories": [
+    "yoga-calm"
+   ],
+   "ages": [
+    "3-5",
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Giselle Shardlow's yoga and mindfulness story books read as audio yoga adventures.",
+   "caution": "Promotes the maker's shop; small independent producer.",
+   "videos": [
+    {
+     "id": "DQjrJ9gtpUY",
+     "title": "Calm Meditation for Kids | Kids Yoga Stories",
+     "short": false,
+     "author": "KidsYogaStories"
+    },
+    {
+     "id": "-IVL7TmRK0w",
+     "title": "The Grateful Giraffe - A Kids Yoga Stories Audio Feelings Yoga Book for Kids",
+     "short": false,
+     "author": "KidsYogaStories"
+    },
+    {
+     "id": "ZmJJRMhGFuo",
+     "title": "Enjoy a Beach Adventure with this Yoga Story for Kids",
+     "short": false,
+     "author": "KidsYogaStories"
+    },
+    {
+     "id": "OzqmQsBsRiI",
+     "title": "Sophia's Jungle Adventure - A Kids Yoga Stories Audio Yoga Book for Kids",
+     "short": false,
+     "author": "KidsYogaStories"
+    }
+   ]
+  },
+  {
+   "name": "Mind Yeti",
+   "handle": "@MindYeti",
+   "url": "https://www.youtube.com/@MindYeti",
+   "categories": [
+    "yoga-calm",
+    "life-skills-feelings"
+   ],
+   "ages": [
+    "6-8"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Guided mindfulness sessions for classrooms and homes for young children's focus and self-calming.",
+   "caution": "Only two videos found; some are teacher-facing intros.",
+   "videos": [
+    {
+     "id": "j8sYqsD2WZQ",
+     "title": "Get Your Mind Ready with Mind Yeti",
+     "short": false,
+     "author": "Mind Yeti"
+    },
+    {
+     "id": "7BPA5VFNGGQ",
+     "title": "Mind Yeti at Home",
+     "short": false,
+     "author": "Mind Yeti"
+    }
+   ]
+  },
+  {
+   "name": "Yoga Treehouse",
+   "handle": "@yogatreehouse",
+   "url": "https://www.youtube.com/@yogatreehouse",
+   "categories": [
+    "yoga-calm"
+   ],
+   "ages": [
+    "6-8",
+    "9-12"
+   ],
+   "languages": [
+    "en"
+   ],
+   "why": "Story-based kids yoga classes (sloth, eagle, ice cream) of 10 to 20 minutes, aimed at kids and tweens.",
+   "caution": "Small independent teacher channel; some classes are energising rather than calm.",
+   "videos": [
+    {
+     "id": "obCSODZH-pU",
+     "title": "Slow Motion Sloth Yoga 🦥 | 20-Min Mindful Yoga for Kids Tweens & Teens | Calm & Focus Storytime Flow",
+     "short": false,
+     "author": "Yoga Treehouse"
+    },
+    {
+     "id": "lQiz6uaHpY0",
+     "title": "Yoga Storytime for Kids: Eagle Pose Adventure 🦅 | 13-Min Yoga Flow for Kids Tweens & Teens",
+     "short": false,
+     "author": "Yoga Treehouse"
+    },
+    {
+     "id": "qqIjLX-fLaA",
+     "title": "Yoga Break for Kids | Ice Cream Yoga Story & Calm Yoga Flow | 10-Min Yoga for Kids Tweens and Teens",
+     "short": false,
+     "author": "Yoga Treehouse"
+    },
+    {
+     "id": "mtfp-R3PE0w",
+     "title": "Relaxing Yoga | Calm 13-Min Kids Yoga Adventure in the Sky ☁️ | Bedtime Yoga for Kids and Family",
+     "short": false,
+     "author": "Yoga Treehouse"
+    },
+    {
+     "id": "HwF9Mr8f1sU",
+     "title": "Yoga Adventure: Trying Something New! | 14-Min Yoga Flow for Kids, Tweens, & Teens",
+     "short": false,
+     "author": "Yoga Treehouse"
+    }
+   ]
+  }
+ ]
+}

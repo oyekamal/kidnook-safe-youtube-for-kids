@@ -1,0 +1,53 @@
+name: Bug report
+description: "Something does not work as described. For child-safety problems, see SECURITY.md instead."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        There is no app yet, so use this form for bugs in the docs, links or files in this repository until the first build exists.
+        If you found a way for a child to leave the app or see unapproved content, do not use this form. Follow SECURITY.md. It also lists the limits we already know about.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the bug?
+      options:
+        - App (once it exists)
+        - Documentation
+        - Research notes
+        - Design files
+        - Build or CI
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Say what you did and what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: input
+    id: environment
+    attributes:
+      label: App version, Android version and phone model
+      description: Leave blank for documentation bugs.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs
+      description: Do not include personal data, children's names or API keys.

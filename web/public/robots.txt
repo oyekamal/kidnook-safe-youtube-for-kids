@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oyekamal.github.io/kidnook-safe-youtube-for-kids/sitemap.xml

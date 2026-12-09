@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a child-safety or security problem privately
+    url: https://github.com/oyekamal/kidnook-safe-youtube-for-kids/security/policy
+    about: A way for a child to leave the app (beyond the known limits in SECURITY.md), see unapproved content or get past the PIN. Do not post details in a public issue.

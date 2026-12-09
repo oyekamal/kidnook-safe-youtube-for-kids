@@ -1,0 +1,47 @@
+name: Child-safety report (non-sensitive)
+description: A safety concern that is safe to discuss in public, such as a wording or design risk. For exploitable problems, use SECURITY.md instead.
+labels: ["child-safety"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Stop.** If you found a way for a child to leave the app, see content a parent did not approve, or get past the parent PIN, and the steps are easy to repeat, do not post them here. Report it privately: see SECURITY.md, which also lists the limits we already know about (for example, a child can unpin the app).
+
+        Use this form for safety concerns that are not exploitable: a confusing screen, a risky default, a channel in a future starter pack that should be removed, or a design that could pull a child toward more watching.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of concern is it?
+      options:
+        - Wording or screen that could mislead a child or a parent
+        - Risky default setting
+        - Starter-pack channel that should be reviewed or removed (packs are planned for v1.1)
+        - Data or privacy concern
+        - Design that encourages more watching
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What is the concern?
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who could be affected, and how?
+      description: For example, a child aged 3 to 5, or a parent who does not read English.
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would you change?
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you send
+      options:
+        - label: I did not include a child's name, photo or other personal information.
+          required: true
+        - label: This can safely be discussed in public.
+          required: true

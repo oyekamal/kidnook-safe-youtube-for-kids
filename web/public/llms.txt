@@ -1,0 +1,8 @@
+# Kidnook
+
+> Kidnook is a free, open-source (MIT) web app, with an Android app planned, where children watch only the YouTube videos, Shorts, channels and playlists a parent approves. It is a YouTube Kids alternative with no recommendations, no feed, no account, daily time limits per child, Shorts off by default (a finite reel when on), and 64 vetted educational channels in 12 categories. Not affiliated with YouTube or Google.
+
+- [Open the app](https://oyekamal.github.io/kidnook-safe-youtube-for-kids/): runs in any browser, nothing to install
+- [How it works and FAQ](https://oyekamal.github.io/kidnook-safe-youtube-for-kids/about.html)
+- [Source code](https://github.com/oyekamal/kidnook-safe-youtube-for-kids)
+- [How the 64 channels were vetted](https://github.com/oyekamal/kidnook-safe-youtube-for-kids/blob/main/docs/research/channel-catalog.md)

@@ -1,0 +1,88 @@
+import { useState } from 'react'
+import { useStore } from '../lib/store'
+import { API_KEY_HELP } from '../lib/youtube'
+import { PinPad } from '../ui/Gate'
+import { Field, Segmented } from './widgets'
+
+export function Settings() {
+  const { state, apiKey, setApiKey, setTheme, setPin, resetAll } = useStore()
+  const [key, setKey] = useState(apiKey)
+  const [show, setShow] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const [changingPin, setChangingPin] = useState(false)
+  const [confirmReset, setConfirmReset] = useState(false)
+
+  return (
+    <>
+      <div className="page-head"><h1>Settings</h1></div>
+
+      <section className="card form">
+        <h2 className="section-title">YouTube Data API key</h2>
+        <p className="lead">
+          Needed only to add channels and playlists. Single videos, Shorts and the sample videos work without it. The key is saved in this browser only and is never sent anywhere except to Google’s YouTube API. <a href={API_KEY_HELP} target="_blank" rel="noreferrer">How to get a key</a>.
+        </p>
+        <Field label="API key">
+          <form className="inline" onSubmit={(e) => { e.preventDefault(); setApiKey(key); setSaved(true) }}>
+            <input className="input grow" type={show ? 'text' : 'password'} value={key} onChange={(e) => { setKey(e.target.value); setSaved(false) }} placeholder="Paste your key" autoComplete="off" spellCheck={false} aria-label="YouTube Data API key" />
+            <button type="button" className="btn btn-quiet" onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button>
+            <button type="submit" className="btn btn-primary">Save</button>
+          </form>
+        </Field>
+        {saved && <p className="hint" role="status">{key.trim() ? 'Key saved in this browser.' : 'Key removed.'}</p>}
+      </section>
+
+      <section className="card form">
+        <h2 className="section-title">Look</h2>
+        <Field label="Theme">
+          <Segmented label="Theme" value={state.settings.theme} onChange={setTheme} options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
+        </Field>
+      </section>
+
+      <section className="card form">
+        <h2 className="section-title">PIN</h2>
+        {changingPin ? <ChangePin onDone={async (p) => { if (p) await setPin(p); setChangingPin(false) }} /> : <button className="btn btn-secondary" onClick={() => setChangingPin(true)}>Change PIN</button>}
+      </section>
+
+      <section className="card form">
+        <h2 className="section-title">Your data</h2>
+        <p className="lead">Everything lives in this browser on this device: your PIN (scrambled), children, library and watch time. There is no account, no server and no tracking.</p>
+        {confirmReset ? (
+          <div className="confirm" role="alert">
+            <span>Erase everything, including the PIN?</span>
+            <button className="btn btn-danger" onClick={() => { resetAll(); setApiKey(''); window.location.hash = '#/' }}>Erase</button>
+            <button className="btn btn-quiet" onClick={() => setConfirmReset(false)}>Keep</button>
+          </div>
+        ) : (
+          <button className="btn btn-danger-quiet" onClick={() => setConfirmReset(true)}>Erase all data</button>
+        )}
+      </section>
+    </>
+  )
+}
+
+function ChangePin({ onDone }: { onDone: (pin?: string) => void | Promise<void> }) {
+  const [first, setFirst] = useState('')
+  const [digits, setDigits] = useState('')
+  const [error, setError] = useState('')
+  const confirming = first.length === 4
+  const press = (d: string) => {
+    setError('')
+    const next = (digits + d).slice(0, 4)
+    setDigits(next)
+    if (next.length < 4) return
+    if (!confirming) { setFirst(next); setDigits('') }
+    else if (next === first) void onDone(next)
+    else { setError('Those two PINs are different. Start again.'); setFirst(''); setDigits('') }
+  }
+  return (
+    <div className="center-col">
+      <p className="lead">{confirming ? 'Enter the new PIN again.' : 'Enter a new 4-digit PIN.'}</p>
+      <div className="pin-dots" role="img" aria-label={`${digits.length} of 4 digits entered`}>
+        {[0, 1, 2, 3].map((i) => <span key={i} className={i < digits.length ? 'pin-dot filled' : 'pin-dot'} />)}
+      </div>
+      <p className="gate-hint" role="alert">{error}</p>
+      <PinPad onDigit={press} onBackspace={() => setDigits((c) => c.slice(0, -1))} />
+      <button className="btn btn-quiet" onClick={() => onDone()}>Cancel</button>
+    </div>
+  )
+}
