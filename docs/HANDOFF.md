@@ -12,7 +12,7 @@ Last updated: 2026-12-09. Read this first when picking the project back up.
 
 ## Next
 
-1. Android app: plan in `docs/PLAN.md` section 6 (Kotlin, Compose, android-youtube-player, screen pinning). Package id `com.oyekamal.kidnook`.
+1. Android app v1.0.0 exists as a WebView shell around this web app in the private repo `oyekamal/kidnook-android` (signed AAB built, Play listing in its `store/`). Next: test on a real phone (video, Shorts, screen pinning), then Play Console. A native Kotlin rewrite per `docs/PLAN.md` section 6 is optional later.
 2. Test channel and playlist adding with a real YouTube Data API key.
 3. Submit the sitemap in Google Search Console; do the Reddit phrasing pass listed in `docs/research/rebrand-seo-aeo.md` section 5; check kidnook domain and trademark.
 4. Urdu interface text and native review; legal review of `PRIVACY.md`.
