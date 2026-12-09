@@ -9,6 +9,7 @@ import { Reel } from './Reel'
 import { Channel } from './Channel'
 import { BreakScreen } from './Break'
 import type { Profile } from '../lib/types'
+import { setKidMode } from '../lib/native'
 
 export function ChildApp({ route }: { route: Route }) {
   const { state, remainingFor } = useStore()
@@ -16,6 +17,7 @@ export function ChildApp({ route }: { route: Route }) {
   useEffect(() => {
     if (!profile) go('/', true)
   }, [profile])
+  useEffect(() => setKidMode(true), [])
   if (!profile) return null
   if (remainingFor(profile.id) <= 0) return <BreakScreen profile={profile} />
   return <ChildPages profile={profile} route={route} />

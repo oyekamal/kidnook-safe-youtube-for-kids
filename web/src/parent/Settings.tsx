@@ -19,7 +19,7 @@ export function Settings() {
       <section className="card form">
         <h2 className="section-title">YouTube Data API key</h2>
         <p className="lead">
-          Needed only to add channels and playlists. Single videos, Shorts and the sample videos work without it. The key is saved in this browser only and is never sent anywhere except to Google’s YouTube API. <a href={API_KEY_HELP} target="_blank" rel="noreferrer">How to get a key</a>.
+          Needed only to add channels and playlists. Single videos, Shorts and the sample videos work without it. The key is saved on this device only and is never sent anywhere except to Google’s YouTube API. <a href={API_KEY_HELP} target="_blank" rel="noreferrer">How to get a key</a>.
         </p>
         <Field label="API key">
           <form className="inline" onSubmit={(e) => { e.preventDefault(); setApiKey(key); setSaved(true) }}>
@@ -28,7 +28,7 @@ export function Settings() {
             <button type="submit" className="btn btn-primary">Save</button>
           </form>
         </Field>
-        {saved && <p className="hint" role="status">{key.trim() ? 'Key saved in this browser.' : 'Key removed.'}</p>}
+        {saved && <p className="hint" role="status">{key.trim() ? 'Key saved on this device.' : 'Key removed.'}</p>}
       </section>
 
       <section className="card form">
@@ -45,7 +45,7 @@ export function Settings() {
 
       <section className="card form">
         <h2 className="section-title">Your data</h2>
-        <p className="lead">Everything lives in this browser on this device: your PIN (scrambled), children, library and watch time. There is no account, no server and no tracking.</p>
+        <p className="lead">Everything lives on this device: your PIN (scrambled), children, library and watch time. There is no account, no server and no tracking.</p>
         {confirmReset ? (
           <div className="confirm" role="alert">
             <span>Erase everything, including the PIN?</span>

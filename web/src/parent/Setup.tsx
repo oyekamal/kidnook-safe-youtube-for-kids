@@ -82,7 +82,7 @@ function PinStep({ onDone }: { onDone: (pin: string) => Promise<void> }) {
     <>
       <h1>{confirming ? 'Enter the PIN again' : 'Make a 4-digit PIN'}</h1>
       <p className="lead">
-        {confirming ? 'Type the same four digits to confirm.' : 'You will use it to open the grown-ups area. It stays in this browser and is stored scrambled, never as plain digits.'}
+        {confirming ? 'Type the same four digits to confirm.' : 'You will use it to open the grown-ups area. It stays on this device and is stored scrambled, never as plain digits.'}
       </p>
       <div className="pin-dots" role="img" aria-label={`${digits.length} of 4 digits entered`}>
         {[0, 1, 2, 3].map((i) => (

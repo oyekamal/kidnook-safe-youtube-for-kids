@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
+import { setKidMode } from '../lib/native'
 import { Logo } from '../ui/Logo'
 import { ArrowLeftIcon, FamilyIcon, GearIcon, PlusIcon, ShelfIcon } from '../ui/Icons'
 import { useStore } from '../lib/store'
@@ -17,6 +18,7 @@ const TABS = [
 
 export function ParentApp({ route, onLeave }: { route: Route; onLeave: () => void }) {
   const { state } = useStore()
+  useEffect(() => setKidMode(false), [])
   const tab = route.path[1] ?? 'library'
   let body: ReactNode
   if (tab === 'add') body = <AddLink />
