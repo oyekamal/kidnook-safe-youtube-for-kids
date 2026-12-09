@@ -90,7 +90,7 @@ export function ProfileAvatar({ name, color, size = 40 }: { name: string; color:
   )
 }
 
-const CHANNEL_HUES = ['#3860C1', '#0F7B3F', '#6B54C4', '#B02A5B', '#2F7D8C', '#475569']
+const CHANNEL_HUES = ['#1F6FB5', '#0F7B3F', '#6B54C4', '#B02A5B', '#2F7D8C', '#475569']
 
 /** Channel avatar: the real picture when the Data API gave one, otherwise the first letter on a steady colour. */
 export function ChannelAvatar({ name, url, size = 36 }: { name: string; url?: string; size?: number }) {

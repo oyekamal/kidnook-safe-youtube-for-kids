@@ -127,8 +127,12 @@ export function AddLink() {
   const single = preview?.kind === 'video' && scope === 'video'
   return (
     <>
-      <div className="page-head">
-        <h1>Add videos</h1>
+      <div className="page-hero">
+        <div>
+          <h1>Add videos</h1>
+          <p>Only what you add ever shows up for your children.</p>
+        </div>
+        <img src="./mascot/presenting.png" alt="" width={96} height={96} />
       </div>
       <section className="card form">
         <Field label="YouTube link" hint="A video, a Short, a playlist or a channel. For example youtube.com/watch?v=… or youtube.com/@name">

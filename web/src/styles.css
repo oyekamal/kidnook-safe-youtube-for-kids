@@ -469,7 +469,7 @@ small { font-size: var(--fs-xs); }
 /* trusted channel grid: 3 per row from 1024, 4 from 1400, smaller covers */
 @media (min-width: 1024px) {
   .pmain.wide { max-width: 1240px; }
-  .pmain.wide > :not(.trusted) { max-width: 880px; }
+  .pmain.wide > :not(.trusted) { max-width: none; }
   .browse-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1400px) {
@@ -479,3 +479,26 @@ small { font-size: var(--fs-xs); }
 .bcard-cover { aspect-ratio: 16 / 9; }
 .bcard-body { gap: var(--s2); padding: var(--s3); padding-block-start: 0; }
 .bcard-name { font-size: var(--fs-md); }
+
+/* ---------- brand polish (round 1) ---------- */
+.welcome { display: flex; align-items: center; gap: var(--s4); margin-block-end: var(--s4); padding: var(--s2) var(--s5) var(--s2) var(--s3); border-radius: var(--r-lg); background: #e6e4ff; color: var(--ink); }
+.welcome img { width: 72px; height: 72px; object-fit: contain; flex: none; }
+.welcome-title { font-family: var(--font-head); font-weight: 600; font-size: var(--fs-xl); line-height: 1.2; }
+.welcome-sub { color: var(--text-2); font-size: var(--fs-sm); }
+.chips .chip:not(.active):nth-child(3n+1) { background: #e6e4ff; }
+.chips .chip:not(.active):nth-child(3n+2) { background: #d9f7ef; }
+.chips .chip:not(.active):nth-child(3n) { background: #ffefc9; }
+.chips .chip:not(.active):hover { filter: brightness(0.96); }
+.page-hero { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s3) var(--s6); border-radius: var(--r-lg); background: #e6e4ff; color: var(--ink); }
+.page-hero h1 { font-size: var(--fs-xl); }
+.page-hero p { color: var(--text-2); font-size: var(--fs-sm); max-width: 44ch; }
+.page-hero img { width: 96px; height: 96px; object-fit: contain; flex: none; }
+.browse-filters > div { display: grid; gap: var(--s2); justify-items: start; }
+@media (max-width: 639px) {
+  .remove-btn .remove-label { display: none; }
+  .source-top { align-items: flex-start; }
+  .page-hero { padding-inline: var(--s4); }
+  .page-hero img { width: 72px; height: 72px; }
+}
+@media (min-width: 640px) { .browse-chips { flex-wrap: wrap; overflow-x: visible; } }
+@media (max-width: 639px) { .reel { --railw: 56px; --vw: calc((var(--slide) - 80px) * 0.5625); } .reel-slide { padding-inline: var(--s3) var(--s1); } .reel-actions { padding-block-end: 32px; } }

@@ -72,7 +72,7 @@ function SourceRow({ source }: { source: Source }) {
           </div>
         ) : (
           <button className="btn btn-quiet remove-btn" onClick={() => setConfirm(true)} title="Remove from the library" aria-label={`Remove ${source.title || 'this item'}`}>
-            <TrashIcon size={20} /> Remove
+            <TrashIcon size={20} /> <span className="remove-label">Remove</span>
           </button>
         )}
       </div>

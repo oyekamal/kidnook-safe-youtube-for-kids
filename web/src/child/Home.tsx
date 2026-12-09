@@ -63,6 +63,15 @@ export function Home({ profile, long, shorts, channels, catsOf, query }: { profi
   }
   return (
     <>
+      {!q && (
+        <section className="welcome">
+          <img src="./mascot/waving.png" alt="" width={72} height={72} />
+          <div>
+            <p className="welcome-title">Hi {profile.name}!</p>
+            <p className="welcome-sub">What shall we watch?</p>
+          </div>
+        </section>
+      )}
       {!q && (channels.length > 1 || favs.length > 0 || myCats.length > 0) && (
         <div className="chips" role="group" aria-label="Filter by topic or channel">
           <button className={chip === 'all' ? 'chip active' : 'chip'} aria-pressed={chip === 'all'} onClick={() => setChip('all')}>

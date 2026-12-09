@@ -72,7 +72,7 @@ export interface AppState {
 
 /** The `color` key on a profile also picks the animal face, so one choice sets both. */
 export const AVATAR_COLORS: Record<string, { bg: string; fg: string; label: string; animal: Animal }> = {
-  blue: { bg: '#3860C1', fg: '#FFFFFF', label: 'Cat', animal: 'cat' },
+  blue: { bg: '#1F6FB5', fg: '#FFFFFF', label: 'Cat', animal: 'cat' },
   green: { bg: '#0F7B3F', fg: '#FFFFFF', label: 'Frog', animal: 'frog' },
   yellow: { bg: '#F2B63C', fg: '#1B1F2A', label: 'Owl', animal: 'owl' },
   turquoise: { bg: '#8FDCEE', fg: '#14323A', label: 'Bunny', animal: 'bunny' },
