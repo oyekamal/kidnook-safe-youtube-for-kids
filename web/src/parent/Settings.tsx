@@ -46,6 +46,7 @@ export function Settings() {
       <section className="card form">
         <h2 className="section-title">Your data</h2>
         <p className="lead">Everything lives on this device: your PIN (scrambled), children, library and watch time. There is no account, no server and no tracking.</p>
+        <p className="lead"><a href="https://oyekamal.github.io/kidnook-safe-youtube-for-kids/privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
         {confirmReset ? (
           <div className="confirm" role="alert">
             <span>Erase everything, including the PIN?</span>

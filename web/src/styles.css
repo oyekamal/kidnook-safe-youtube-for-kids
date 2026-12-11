@@ -502,3 +502,5 @@ small { font-size: var(--fs-xs); }
 }
 @media (min-width: 640px) { .browse-chips { flex-wrap: wrap; overflow-x: visible; } }
 @media (max-width: 639px) { .reel { --railw: 56px; --vw: calc((var(--slide) - 80px) * 0.5625); } .reel-slide { padding-inline: var(--s3) var(--s1); } .reel-actions { padding-block-end: 32px; } }
+
+.lead a { color: var(--blue-dark); text-decoration: underline; text-underline-offset: 3px; }
