@@ -523,3 +523,12 @@ small { font-size: var(--fs-xs); }
 }
 .setup-card .seg { display: flex; flex-wrap: nowrap; }
 .setup-card .seg-btn { flex: 1 1 0; padding-inline: var(--s2); white-space: nowrap; }
+
+/* Grown-ups tabs on phones: all four fit, no hidden tab */
+@media (max-width: 479px) {
+  .ptabs { padding-inline: var(--s2); gap: 0; }
+  .ptab { flex: 1 1 auto; justify-content: center; padding-inline: var(--s2); font-size: var(--fs-sm); }
+  .ptab svg { display: none; }
+}
+.kid-head .muted { font-size: var(--fs-sm); }
+.watch-actions .btn-quiet { padding-inline: var(--s3); }

@@ -63,7 +63,7 @@ function KidCard({ p }: { p: Profile }) {
         <ProfileAvatar name={p.name} color={p.color} size={48} />
         <div className="grow">
           <h2 className="source-title">{p.name}</h2>
-          <p className="muted">Watched {formatMinutes(used.seconds)} today</p>
+          <p className="muted">{formatMinutes(used.seconds)} today</p>
         </div>
         {confirm ? (
           <div className="confirm" role="alert">
@@ -83,7 +83,7 @@ function KidCard({ p }: { p: Profile }) {
           </div>
           <Stepper label="daily limit" value={p.dailyLimitMin} min={5} max={240} step={5} unit="min" onChange={(v) => updateProfile(p.id, { dailyLimitMin: v })} />
         </div>
-        <Toggle label="Shorts" hint="Off by default. Only Shorts you approved ever show." checked={p.shortsEnabled} onChange={(v) => updateProfile(p.id, { shortsEnabled: v })} />
+        <Toggle label="Shorts" hint="Short videos, shown in a swipe reel. Only Shorts you approved appear." checked={p.shortsEnabled} onChange={(v) => updateProfile(p.id, { shortsEnabled: v })} />
         {p.shortsEnabled && (
           <div className="row-between">
             <div>
