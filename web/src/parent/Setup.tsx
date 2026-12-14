@@ -120,7 +120,7 @@ function ChildrenStep({ profiles, add, remove, onNext }: { profiles: ReturnType<
               <ProfileAvatar name={p.name} color={p.color} size={40} />
               <span className="grow">
                 <strong>{p.name}</strong>
-                <small className="muted">{p.age === 'little' ? 'Little, 3 to 5' : 'Big, 6 to 12'}</small>
+                <small className="muted">{p.age === 'little' ? 'Ages 3 to 5' : 'Ages 6 to 12'}</small>
               </span>
               <button className="icon-btn" onClick={() => remove(p.id)} aria-label={`Remove ${p.name}`}>
                 <TrashIcon size={20} />
@@ -148,16 +148,18 @@ function ChildrenStep({ profiles, add, remove, onNext }: { profiles: ReturnType<
             </div>
           </Field>
           <Field label="Age">
-            <Segmented label="Age band" value={age} onChange={setAge} options={[{ value: 'little', label: 'Little, 3 to 5' }, { value: 'big', label: 'Big, 6 to 12' }]} />
+            <Segmented label="Age band" value={age} onChange={setAge} options={[{ value: 'little', label: 'Ages 3 to 5' }, { value: 'big', label: 'Ages 6 to 12' }]} />
           </Field>
           <button type="submit" className="btn btn-secondary" disabled={!name.trim()}>
             <PlusIcon size={20} /> Add child
           </button>
         </form>
       )}
-      <button className="btn btn-primary" onClick={onNext} disabled={profiles.length === 0}>
-        Continue
-      </button>
+      <div className="sticky-cta">
+        <button className="btn btn-primary" onClick={onNext} disabled={profiles.length === 0}>
+          Continue
+        </button>
+      </div>
     </>
   )
 }

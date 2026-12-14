@@ -25,6 +25,7 @@ export function AddLink() {
   const [scope, setScope] = useState<'video' | 'playlist'>('video')
   const [profileIds, setProfileIds] = useState<string[]>(state.profiles.map((p) => p.id))
   const [added, setAdded] = useState('')
+  const [addedShorts, setAddedShorts] = useState(false)
   const [review, setReview] = useState<{ title: string; thumb?: string; ref: { playlistId: string; channelId?: string }; take: Take; videos: Video[] } | null>(null)
 
   const needsKey = (message: string) => setError({ message, needsKey: true })
@@ -69,7 +70,7 @@ export function AddLink() {
       const title = preview.title.trim() || 'Untitled video'
       const base: Video = { id: preview.id, title, channelKey: preview.channel ? preview.channel.toLowerCase().replace(/[^a-z0-9]/g, '') : 'unknown', channel: preview.channel || 'Unknown channel', handle: preview.handle, short: kind === 'short', fetchedAt: now }
       addSource({ type: 'video', title, videoIds: [preview.id], profileIds, take: kind, fetchedAt: now }, [base])
-      return done(title)
+      return done(title, kind === 'short')
     }
     setBusy(true)
     setError(null)
@@ -114,11 +115,12 @@ export function AddLink() {
     const keep = review.videos.filter((v) => ids.includes(v.id))
     addSource({ type: preview.kind === 'channel' ? 'channel' : 'playlist', title: review.title, thumbUrl: review.thumb, videoIds: keep.map((v) => v.id), profileIds: kids, take: review.take, ref: review.ref, fetchedAt: now }, keep)
     setReview(null)
-    done(review.title)
+    done(review.title, review.take === 'short')
   }
 
-  function done(title: string) {
+  function done(title: string, shorts = false) {
     setAdded(title)
+    setAddedShorts(shorts)
     setPreview(null)
     setText('')
   }
@@ -157,6 +159,7 @@ export function AddLink() {
         {added && (
           <div className="notice notice-ok" role="status">
             <p>Added “{cleanedLabel(added)}”.</p>
+            {addedShorts && <p>Shorts are now on for the children you picked. They will find them in the Shorts tab.</p>}
             <p><a href="#/parent/library">See the library</a> or paste another link.</p>
           </div>
         )}

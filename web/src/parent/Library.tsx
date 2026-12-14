@@ -40,7 +40,7 @@ export function Library() {
 }
 
 function SourceRow({ source }: { source: Source }) {
-  const { state, removeSource, setSourceProfiles, setVideoKind } = useStore()
+  const { state, removeSource, setSourceProfiles, setVideoKind, updateProfile } = useStore()
   const [open, setOpen] = useState(false)
   const [confirm, setConfirm] = useState(false)
   const videos = source.videoIds.map((id) => state.videos[id]).filter(Boolean)
@@ -49,6 +49,7 @@ function SourceRow({ source }: { source: Source }) {
   const thumb = source.thumbUrl ?? (first ? thumbUrl(first.id) : undefined)
   const single = source.type === 'video' && first
   const stale = videos.some((v) => v.stale)
+  const shortsOff = shorts > 0 ? state.profiles.filter((p) => source.profileIds.includes(p.id) && !p.shortsEnabled) : []
 
   return (
     <li className="card source">
@@ -89,6 +90,15 @@ function SourceRow({ source }: { source: Source }) {
           </div>
         )}
       </div>
+
+      {shortsOff.length > 0 && (
+        <div className="notice notice-info" role="status">
+          <span>Shorts are off for {shortsOff.map((p) => p.name).join(' and ')}, so they will not see these yet.</span>
+          <button className="btn btn-secondary" onClick={() => shortsOff.forEach((p) => updateProfile(p.id, { shortsEnabled: true }))}>
+            Turn Shorts on
+          </button>
+        </div>
+      )}
 
       {source.type !== 'video' && videos.length > 0 && (
         <>

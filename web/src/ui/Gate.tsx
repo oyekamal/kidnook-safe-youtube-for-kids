@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { verifyPin, type PinRecord } from '../lib/pin'
+import { useStore } from '../lib/store'
 import { LockIcon, ArrowLeftIcon } from './Icons'
 
 const HOLD_MS = 3000
@@ -157,7 +158,22 @@ function PinStep({ pin, onUnlock }: { pin: PinRecord; onUnlock: () => void }) {
         {locked ? `Too many tries. Wait ${secondsLeft} seconds.` : error}
       </p>
       <PinPad onDigit={press} onBackspace={() => setDigits((c) => c.slice(0, -1))} disabled={locked} />
+      <ForgotPin />
     </>
+  )
+}
+
+/** The only way back in without the PIN is to erase everything, so nobody can bypass it to see the library. */
+function ForgotPin() {
+  const { resetAll, setApiKey } = useStore()
+  const [ask, setAsk] = useState(false)
+  if (!ask) return <button className="btn btn-quiet" onClick={() => setAsk(true)}>Forgot your PIN?</button>
+  return (
+    <div className="confirm" role="alert">
+      <span>This erases the PIN, children and library on this device.</span>
+      <button className="btn btn-danger" onClick={() => { resetAll(); setApiKey(''); window.location.hash = '#/' }}>Erase and start over</button>
+      <button className="btn btn-quiet" onClick={() => setAsk(false)}>Cancel</button>
+    </div>
   )
 }
 

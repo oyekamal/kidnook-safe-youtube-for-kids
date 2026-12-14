@@ -44,7 +44,7 @@ function NewChild({ onDone }: { onDone: (p?: { name: string; color: string; age:
           ))}
         </div>
       </Field>
-      <Field label="Age"><Segmented label="Age band" value={age} onChange={setAge} options={[{ value: 'little', label: 'Little, 3 to 5' }, { value: 'big', label: 'Big, 6 to 12' }]} /></Field>
+      <Field label="Age"><Segmented label="Age band" value={age} onChange={setAge} options={[{ value: 'little', label: 'Ages 3 to 5' }, { value: 'big', label: 'Ages 6 to 12' }]} /></Field>
       <div className="actions">
         <button className="btn btn-primary" disabled={!name.trim()} onClick={() => onDone({ name: name.trim(), color, age })}>Add</button>
         <button className="btn btn-quiet" onClick={() => onDone()}>Cancel</button>
@@ -96,7 +96,7 @@ function KidCard({ p }: { p: Profile }) {
         <Toggle label="Play next approved video" hint="After a video ends, a 5-second countdown starts the next one." checked={p.autoplayNext} onChange={(v) => updateProfile(p.id, { autoplayNext: v })} />
         <div className="row-between">
           <span className="field-label">Age</span>
-          <Segmented label="Age band" value={p.age} onChange={(a) => updateProfile(p.id, { age: a })} options={[{ value: 'little', label: 'Little, 3 to 5' }, { value: 'big', label: 'Big, 6 to 12' }]} />
+          <Segmented label="Age band" value={p.age} onChange={(a) => updateProfile(p.id, { age: a })} options={[{ value: 'little', label: 'Ages 3 to 5' }, { value: 'big', label: 'Ages 6 to 12' }]} />
         </div>
         <div className="row-between">
           <div>

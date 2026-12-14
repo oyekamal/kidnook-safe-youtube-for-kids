@@ -504,3 +504,22 @@ small { font-size: var(--fs-xs); }
 @media (max-width: 639px) { .reel { --railw: 56px; --vw: calc((var(--slide) - 80px) * 0.5625); } .reel-slide { padding-inline: var(--s3) var(--s1); } .reel-actions { padding-block-end: 32px; } }
 
 .lead a { color: var(--blue-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Setup: the main button stays in reach however long the card grows */
+.sticky-cta { position: sticky; inset-block-end: 0; width: 100%; display: grid; padding-block: var(--s3) calc(var(--s3) + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, transparent, var(--bg) 28%); z-index: 2; }
+
+/* Library rows on narrow phones: the title keeps a readable width, the button drops below if it must */
+.source-top { flex-wrap: wrap; }
+.source-top > .grow { flex: 1 1 150px; min-width: 0; }
+.source-title { overflow-wrap: break-word; }
+.source .notice { grid-auto-flow: row; justify-items: start; }
+.source .notice .btn { min-height: 44px; }
+@media (max-width: 639px) {
+  .source-top { position: relative; flex-wrap: nowrap; }
+  .source-top > .grow { padding-inline-end: 40px; }
+  .source-top > .remove-btn { position: absolute; inset-block-start: -8px; inset-inline-end: -8px; }
+  .source-top > .confirm { position: absolute; inset-inline: 0; inset-block-start: 100%; padding-block-start: var(--s2); }
+  .source:has(.source-top > .confirm) .source-top { margin-block-end: 72px; }
+}
+.setup-card .seg { display: flex; flex-wrap: nowrap; }
+.setup-card .seg-btn { flex: 1 1 0; padding-inline: var(--s2); white-space: nowrap; }

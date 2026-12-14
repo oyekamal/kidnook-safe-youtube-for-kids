@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useStore } from '../lib/store'
 import { API_KEY_HELP } from '../lib/youtube'
 import { PinPad } from '../ui/Gate'
-import { Field, Segmented } from './widgets'
+import { Field, Segmented, Toggle } from './widgets'
+import { inApp, pinningOn, setPinning } from '../lib/native'
 
 export function Settings() {
   const { state, apiKey, setApiKey, setTheme, setPin, resetAll } = useStore()
@@ -11,10 +12,34 @@ export function Settings() {
   const [saved, setSaved] = useState(false)
   const [changingPin, setChangingPin] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
+  const [pinned, setPinned] = useState(pinningOn())
 
   return (
     <>
       <div className="page-head"><h1>Settings</h1></div>
+
+      <section className="card form">
+        <h2 className="section-title">Your data</h2>
+        <p className="lead">Everything lives on this device: your PIN (scrambled), children, library and watch time. There is no account, no server and no tracking.</p>
+        <p className="lead"><a href="https://oyekamal.github.io/kidnook-safe-youtube-for-kids/privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
+        {confirmReset ? (
+          <div className="confirm" role="alert">
+            <span>Erase everything, including the PIN?</span>
+            <button className="btn btn-danger" onClick={() => { resetAll(); setApiKey(''); window.location.hash = '#/' }}>Erase</button>
+            <button className="btn btn-quiet" onClick={() => setConfirmReset(false)}>Keep</button>
+          </div>
+        ) : (
+          <button className="btn btn-danger-quiet" onClick={() => setConfirmReset(true)}>Erase all data and start over</button>
+        )}
+      </section>
+
+      {inApp() && (
+        <section className="card form">
+          <h2 className="section-title">Screen pinning</h2>
+          <p className="lead">While a child watches, Kidnook pins the screen so they cannot leave the app. To leave, tap Grown-ups and enter your PIN. Or hold Back and Overview (the square or three-line button) together.</p>
+          <Toggle label="Pin the screen while children watch" checked={pinned} onChange={(v) => { setPinned(v); setPinning(v) }} />
+        </section>
+      )}
 
       <section className="card form">
         <h2 className="section-title">YouTube Data API key</h2>
@@ -43,20 +68,6 @@ export function Settings() {
         {changingPin ? <ChangePin onDone={async (p) => { if (p) await setPin(p); setChangingPin(false) }} /> : <button className="btn btn-secondary" onClick={() => setChangingPin(true)}>Change PIN</button>}
       </section>
 
-      <section className="card form">
-        <h2 className="section-title">Your data</h2>
-        <p className="lead">Everything lives on this device: your PIN (scrambled), children, library and watch time. There is no account, no server and no tracking.</p>
-        <p className="lead"><a href="https://oyekamal.github.io/kidnook-safe-youtube-for-kids/privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
-        {confirmReset ? (
-          <div className="confirm" role="alert">
-            <span>Erase everything, including the PIN?</span>
-            <button className="btn btn-danger" onClick={() => { resetAll(); setApiKey(''); window.location.hash = '#/' }}>Erase</button>
-            <button className="btn btn-quiet" onClick={() => setConfirmReset(false)}>Keep</button>
-          </div>
-        ) : (
-          <button className="btn btn-danger-quiet" onClick={() => setConfirmReset(true)}>Erase all data</button>
-        )}
-      </section>
     </>
   )
 }

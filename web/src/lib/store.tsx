@@ -124,7 +124,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         update((s) => {
           const vids = { ...s.videos }
           for (const v of videos) vids[v.id] = { ...vids[v.id], ...v, kindOverride: vids[v.id]?.kindOverride }
-          return { ...s, videos: vids, sources: [...s.sources, { ...source, id: uid(), addedAt: Date.now() }] }
+          // The parent chose Shorts on purpose, so switch the reel on for those children (it is off by default).
+          const wantsShorts = source.take === 'short' && videos.some((v) => v.short)
+          const profiles = wantsShorts ? s.profiles.map((p) => (source.profileIds.includes(p.id) ? { ...p, shortsEnabled: true } : p)) : s.profiles
+          return { ...s, profiles, videos: vids, sources: [...s.sources, { ...source, id: uid(), addedAt: Date.now() }] }
         })
       },
       removeSource: (id) =>

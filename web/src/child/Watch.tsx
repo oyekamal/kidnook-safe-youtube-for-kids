@@ -24,6 +24,7 @@ export function Watch({ profile, video, long }: { profile: Profile; video?: Vide
     setEnded(false)
     setBlocked(false)
     setRound(0)
+    window.scrollTo(0, 0) // a video picked from "More from your shelf" must start in view
   }, [video?.id])
 
   const upNext = useMemo(() => {
