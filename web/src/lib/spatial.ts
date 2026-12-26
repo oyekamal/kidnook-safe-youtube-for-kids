@@ -31,6 +31,8 @@ function controls(root: ParentNode): HTMLElement[] {
   return [...root.querySelectorAll<HTMLElement>(SELECTOR)].filter((e) => e.getClientRects().length > 0)
 }
 function focusOn(el: HTMLElement | undefined) {
+  // Passing over a text box must not open the TV keyboard; pressing OK on it does.
+  if (el instanceof HTMLInputElement) el.inputMode = 'none'
   el?.focus({ preventScroll: true })
   el?.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' })
 }
@@ -53,9 +55,15 @@ const videoHasKeys = () => !!document.querySelector('.stage.full:not(.has-panel)
 
 export function startSpatialNavigation(): () => void {
   let wantsKeyboard = false
-  // Opened when OK is let go: opened on the way down, the release would type the first letter on the keyboard.
+  // Opened when OK is let go, so the same press cannot also land on the keyboard.
   const onKeyUp = (e: KeyboardEvent) => {
-    if (e.key === 'Enter' && wantsKeyboard) { wantsKeyboard = false; showKeyboard() }
+    if (e.key === 'Enter' && wantsKeyboard) {
+      wantsKeyboard = false
+      const input = document.activeElement
+      if (!(input instanceof HTMLInputElement)) return
+      input.inputMode = ''
+      window.setTimeout(showKeyboard, 200) // Android first has to hear that the box takes text again
+    }
   }
   const onKey = (e: KeyboardEvent) => {
     if (videoHasKeys() || e.defaultPrevented) return
