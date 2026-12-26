@@ -1,132 +1,178 @@
-import { useState } from 'react'
-import { parseYouTubeLink, type ParsedLink } from '../lib/urlParser'
-import { API_KEY_HELP, ApiError, fetchOEmbed, thumbUrl, YouTubeApi, type ChannelInfo, type PlaylistInfo } from '../lib/youtube'
-import { syncList, type Take } from '../lib/sync'
+import { useEffect, useRef, useState } from 'react'
+import { findLinks, parseYouTubeLink, type ParsedLink } from '../lib/urlParser'
+import { API_KEY_HELP, ApiError, fetchOEmbed, fetchPlaylistTitle, MAX_ITEMS, thumbUrl, YouTubeApi } from '../lib/youtube'
+import { describeVideos, nameKey, syncList } from '../lib/sync'
+import { playlistIds } from '../ui/YouTubePlayer'
 import { useStore } from '../lib/store'
 import { go } from '../lib/router'
+import { deleteMedia, inApp, patchNative, pickMedia, readClipboard, useNative } from '../lib/native'
 import { Field, ProfilePicks, Segmented } from './widgets'
-import { LinkIcon } from '../ui/Icons'
+import { LinkIcon, PlusIcon } from '../ui/Icons'
 import { ReviewSheet } from './ReviewSheet'
 import { TrustedChannels } from './TrustedChannels'
-import type { Video } from '../lib/types'
+import type { Source, Video } from '../lib/types'
 
-type Preview =
-  | { kind: 'video'; id: string; fromShortsPath: boolean; title: string; channel: string; handle?: string; fromOEmbed: boolean; playlistId?: string }
-  | { kind: 'channel'; info: ChannelInfo; take: Take }
-  | { kind: 'playlist'; info: PlaylistInfo; take: Take }
+/** One video, waiting for the parent's yes. */
+interface Preview { video: Video; titleKnown: boolean; playlistId?: string }
+/** Several videos, waiting for the parent's ticks. */
+interface Review { title: string; thumb?: string; type: Source['type']; ref?: Source['ref']; videos: Video[] }
+
+const NOTHING = 'Nothing playable was found there. It may be private, or its owner may not allow it outside YouTube.'
 
 export function AddLink() {
   const { state, apiKey, addSource } = useStore()
+  const { tv, shared, clipboard, media, mediaError, mediaBusy } = useNative()
   const [text, setText] = useState('')
-  const [busy, setBusy] = useState(false)
+  const [busy, setBusy] = useState('')
   const [error, setError] = useState<{ message: string; needsKey?: boolean } | null>(null)
   const [preview, setPreview] = useState<Preview | null>(null)
-  const [kind, setKind] = useState<'long' | 'short'>('long')
-  const [scope, setScope] = useState<'video' | 'playlist'>('video')
+  const [review, setReview] = useState<Review | null>(null)
   const [profileIds, setProfileIds] = useState<string[]>(state.profiles.map((p) => p.id))
-  const [added, setAdded] = useState('')
-  const [addedShorts, setAddedShorts] = useState(false)
-  const [review, setReview] = useState<{ title: string; thumb?: string; ref: { playlistId: string; channelId?: string }; take: Take; videos: Video[] } | null>(null)
+  const [added, setAdded] = useState<{ title: string; shorts: boolean } | null>(null)
+  const previewBox = useRef<HTMLElement>(null)
 
-  const needsKey = (message: string) => setError({ message, needsKey: true })
+  // Everything that can hand Kidnook a link or a file ends up here, so the parent never has to press "Check".
+  useEffect(() => {
+    if (!shared) return
+    patchNative({ shared: undefined })
+    void check(shared)
+  })
+  useEffect(() => {
+    if (clipboard === undefined) return
+    patchNative({ clipboard: undefined })
+    if (clipboard.trim()) void check(clipboard)
+    else setError({ message: 'Nothing is copied yet. In YouTube, tap Share, then Copy link.' })
+  })
+  useEffect(() => {
+    if (!media) return
+    patchNative({ media: undefined })
+    reset()
+    setPreview({ titleKnown: false, video: { id: media.id, title: media.title, channel: 'Our videos', channelKey: 'our-videos', durationSec: media.durationSec, short: false, local: true, fetchedAt: Date.now() } })
+  })
+  useEffect(() => {
+    if (preview) previewBox.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [preview?.video.id])
 
-  async function check() {
-    setError(null)
+  function reset() {
+    if (preview?.video.local) deleteMedia(preview.video.id) // picked but never approved
     setPreview(null)
-    setAdded('')
-    const parsed: ParsedLink = parseYouTubeLink(text)
-    if (parsed.type === 'invalid') return setError({ message: parsed.reason })
-    setBusy(true)
+    setError(null)
+    setAdded(null)
+  }
+
+  async function check(input: string) {
+    reset()
+    const links = findLinks(input)
+    setText(input.trim())
+    if (links.length === 0) {
+      const parsed = parseYouTubeLink(input)
+      return setError({ message: parsed.type === 'invalid' ? parsed.reason : NOTHING })
+    }
+    setBusy('Checking')
     try {
-      if (parsed.type === 'video') {
-        const info = await fetchOEmbed(parsed.id, parsed.isShortLink)
-        setKind(parsed.isShortLink ? 'short' : 'long')
-        setScope('video')
-        setPreview({ kind: 'video', id: parsed.id, fromShortsPath: parsed.isShortLink, title: info?.title ?? '', channel: info?.channel ?? '', handle: info?.handle, fromOEmbed: !!info, playlistId: parsed.playlistId })
-        return
-      }
-      if (!apiKey) return needsKey(parsed.type === 'channel' ? 'Adding a whole channel needs a YouTube Data API key.' : 'Adding a playlist needs a YouTube Data API key.')
-      const api = new YouTubeApi(apiKey)
-      if (parsed.type === 'channel') {
-        const info = await api.resolveChannel(parsed)
-        if (!info) return setError({ message: 'YouTube could not find that channel. Check the link.' })
-        setPreview({ kind: 'channel', info, take: parsed.shortsTab ? 'short' : 'both' })
-      } else {
-        const info = await api.playlistInfo(parsed.id)
-        if (!info) return setError({ message: 'YouTube could not find that playlist. It may be private.' })
-        setPreview({ kind: 'playlist', info, take: 'both' })
+      if (links.length === 1) await checkOne(links[0])
+      else {
+        const ids: string[] = []
+        for (const l of links) {
+          if (l.type === 'video') ids.push(l.id)
+          if (l.type === 'playlist') ids.push(...(await playlistIds(l.id)))
+        }
+        openReview({ title: '', type: 'playlist', videos: await describe(ids) })
       }
     } catch (e) {
-      setError({ message: e instanceof ApiError ? e.message : 'Something went wrong. Try again.' })
+      setError({ message: e instanceof ApiError ? e.message : 'Could not reach YouTube. Check your internet connection and try again.' })
     } finally {
-      setBusy(false)
+      setBusy('')
     }
   }
 
-  async function approve() {
-    if (!preview) return
-    const now = Date.now()
-    if (preview.kind === 'video' && scope === 'video') {
-      const title = preview.title.trim() || 'Untitled video'
-      const base: Video = { id: preview.id, title, channelKey: preview.channel ? preview.channel.toLowerCase().replace(/[^a-z0-9]/g, '') : 'unknown', channel: preview.channel || 'Unknown channel', handle: preview.handle, short: kind === 'short', fetchedAt: now }
-      addSource({ type: 'video', title, videoIds: [preview.id], profileIds, take: kind, fetchedAt: now }, [base])
-      return done(title, kind === 'short')
+  const describe = (ids: string[]) => describeVideos(ids, (done, total) => setBusy(`Loading ${done} of ${total}`))
+
+  function openReview(r: Review) {
+    if (r.videos.length === 0) return setError({ message: NOTHING })
+    setReview({ ...r, title: r.title || `${r.videos.length} videos` })
+  }
+
+  async function checkOne(link: ParsedLink) {
+    if (link.type === 'video') {
+      const info = await fetchOEmbed(link.id, true) // asking as a Short is the only way YouTube tells a Short from a long video
+      setPreview({
+        titleKnown: !!info,
+        playlistId: link.playlistId,
+        video: { id: link.id, title: info?.title ?? '', channel: info?.channel || 'Unknown channel', channelKey: nameKey(info?.channel ?? ''), handle: info?.handle, short: link.isShortLink || !!info?.portrait, fetchedAt: Date.now() },
+      })
+    } else if (link.type === 'playlist') {
+      await openPlaylist(link.id)
+    } else if (link.type === 'channel') {
+      if (apiKey) {
+        const api = new YouTubeApi(apiKey)
+        const info = await api.resolveChannel(link)
+        if (!info) return setError({ message: 'YouTube could not find that channel. Check the link.' })
+        const { videos } = await syncList(api, info.uploadsPlaylistId, link.shortsTab ? 'short' : 'both')
+        openReview({ title: info.title, thumb: info.thumbUrl, type: 'channel', ref: { playlistId: info.uploadsPlaylistId, channelId: info.id }, videos })
+      } else if (link.by === 'id') {
+        // A channel's uploads are a playlist with the same id, starting UU instead of UC.
+        const playlistId = `UU${link.value.slice(2)}`
+        const videos = await describe(await playlistIds(playlistId))
+        openReview({ title: videos[0]?.channel ?? '', type: 'channel', ref: { playlistId, channelId: link.value }, videos })
+      } else setError({ message: 'Kidnook cannot open a whole channel from an @name.', needsKey: true })
     }
-    setBusy(true)
-    setError(null)
-    try {
+  }
+
+  async function openPlaylist(id: string) {
+    if (apiKey) {
       const api = new YouTubeApi(apiKey)
-      let playlistId: string
-      let take: Take
-      let title: string
-      let thumb: string | undefined
-      let ref: { playlistId: string; channelId?: string }
-      if (preview.kind === 'channel') {
-        playlistId = preview.info.uploadsPlaylistId
-        take = preview.take
-        title = preview.info.title
-        thumb = preview.info.thumbUrl
-        ref = { playlistId, channelId: preview.info.id }
-      } else if (preview.kind === 'playlist') {
-        playlistId = preview.info.id
-        take = preview.take
-        title = preview.info.title
-        thumb = preview.info.thumbUrl
-        ref = { playlistId }
-      } else {
-        playlistId = preview.playlistId as string
-        take = 'both'
-        title = (await api.playlistInfo(playlistId))?.title ?? 'Playlist'
-        ref = { playlistId }
-      }
-      const { ids, videos } = await syncList(api, playlistId, take)
-      if (ids.length === 0) return setError({ message: 'Nothing playable was found there. Videos that block embedding or are private are skipped.' })
-      setReview({ title, thumb, ref, take, videos })
-    } catch (e) {
-      setError({ message: e instanceof ApiError ? e.message : 'Something went wrong. Try again.' })
-    } finally {
-      setBusy(false)
+      const info = await api.playlistInfo(id)
+      if (!info) return setError({ message: 'YouTube could not find that playlist. It may be private.' })
+      const { videos } = await syncList(api, id, 'both')
+      return openReview({ title: info.title, thumb: info.thumbUrl, type: 'playlist', ref: { playlistId: id }, videos })
     }
+    const [title, ids] = await Promise.all([fetchPlaylistTitle(id), playlistIds(id)])
+    openReview({ title: title ?? 'Playlist', type: 'playlist', ref: { playlistId: id }, videos: await describe(ids) })
+  }
+
+  async function wholePlaylist(id: string) {
+    setPreview(null)
+    setBusy('Checking')
+    try {
+      await openPlaylist(id)
+    } catch (e) {
+      setError({ message: e instanceof ApiError ? e.message : 'Could not reach YouTube. Check your internet connection and try again.' })
+    } finally {
+      setBusy('')
+    }
+  }
+
+  function approve() {
+    if (!preview) return
+    const video = { ...preview.video, title: preview.video.title.trim() || 'Untitled video' }
+    addSource({ type: 'video', title: video.title, videoIds: [video.id], profileIds, take: video.short ? 'short' : 'long', fetchedAt: Date.now() }, [video])
+    setPreview(null)
+    done(video.title, video.short)
   }
 
   function confirmReview(ids: string[], kids: string[]) {
-    if (!review || !preview) return
-    const now = Date.now()
+    if (!review) return
     const keep = review.videos.filter((v) => ids.includes(v.id))
-    addSource({ type: preview.kind === 'channel' ? 'channel' : 'playlist', title: review.title, thumbUrl: review.thumb, videoIds: keep.map((v) => v.id), profileIds: kids, take: review.take, ref: review.ref, fetchedAt: now }, keep)
+    const allShorts = keep.every((v) => v.short)
+    addSource({ type: review.type, title: review.title, thumbUrl: review.thumb, videoIds: keep.map((v) => v.id), profileIds: kids, take: allShorts ? 'short' : 'both', ref: review.ref, fetchedAt: Date.now() }, keep)
     setReview(null)
-    done(review.title, review.take === 'short')
+    done(review.title, allShorts)
   }
 
-  function done(title: string, shorts = false) {
-    setAdded(title)
-    setAddedShorts(shorts)
-    setPreview(null)
+  function done(title: string, shorts: boolean) {
+    setAdded({ title, shorts })
     setText('')
   }
 
-  const playlistChoice = preview?.kind === 'video' && preview.playlistId
-  const single = preview?.kind === 'video' && scope === 'video'
+  const edit = (patch: Partial<Video>) => setPreview((p) => p && { ...p, video: { ...p.video, ...patch } })
+  const v = preview?.video
+  const titleField = v && (
+    <Field label="Title" hint={v.local ? 'Give it a name your child will know.' : preview.titleKnown ? undefined : 'YouTube would not share the title. Type one so you can recognise it later.'}>
+      <input className="input" aria-label="Title" value={v.title} onChange={(e) => edit({ title: e.target.value })} placeholder="Video title" />
+    </Field>
+  )
+
   return (
     <>
       <div className="page-hero">
@@ -136,13 +182,33 @@ export function AddLink() {
         </div>
         <img src="./mascot/presenting.png" alt="" width={96} height={96} />
       </div>
+      {tv && <TrustedChannels title="Pick from trusted channels" />}
       <section className="card form">
-        <Field label="YouTube link" hint="A video, a Short, a playlist or a channel. For example youtube.com/watch?v=… or youtube.com/@name">
-          <form className="inline" onSubmit={(e) => { e.preventDefault(); void check() }}>
-            <input className="input grow" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste a link, for example youtube.com/watch?v=…" inputMode="url" autoComplete="off" spellCheck={false} aria-label="YouTube link" />
-            <button type="submit" className="btn btn-primary" disabled={busy || !text.trim()}>
-              <LinkIcon size={20} /> {busy && !preview ? 'Checking' : 'Check link'}
-            </button>
+        {inApp() && !tv && (
+          <ol className="howto" aria-label="The easy way">
+            <li><span className="step-n">1</span> Find a video or playlist in the YouTube app</li>
+            <li><span className="step-n">2</span> Tap Share, then Kidnook</li>
+            <li><span className="step-n">3</span> Approve it here</li>
+          </ol>
+        )}
+        <Field label={inApp() && !tv ? 'Or paste a link' : 'Paste a YouTube link'} hint={tv ? 'Typing with a remote is slow. The Google TV app on your phone can act as the keyboard, so you can paste there.' : `Videos, Shorts and playlists, up to ${MAX_ITEMS} at a time. You can paste several links at once.`}>
+          <form className="inline" onSubmit={(e) => { e.preventDefault(); void check(text) }}>
+            <input
+              className="input grow"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              onPaste={(e) => { e.preventDefault(); void check(e.clipboardData.getData('text')) }}
+              placeholder="youtube.com/watch?v=…"
+              inputMode="url"
+              autoComplete="off"
+              spellCheck={false}
+              aria-label="YouTube link"
+            />
+            {text.trim() || busy || tv ? (
+              <button type="submit" className="btn btn-primary" disabled={!!busy || !text.trim()}>{busy || 'Find it'}</button>
+            ) : (
+              <button type="button" className="btn btn-primary" onClick={() => void readClipboard()}><LinkIcon size={20} /> Paste</button>
+            )}
           </form>
         </Field>
 
@@ -150,84 +216,80 @@ export function AddLink() {
           <div className={error.needsKey ? 'notice notice-info' : 'notice notice-error'} role="alert">
             <p>{error.message}</p>
             {error.needsKey && (
-              <p>
-                Videos and Shorts work without one. Channels and playlists need a free key from Google: <a href={API_KEY_HELP} target="_blank" rel="noreferrer">how to get a key</a>, then paste it in <a href="#/parent/settings">Settings</a>.
-              </p>
+              <>
+                <p>Instead, open the channel in YouTube, tap Playlists, and share a playlist you like. Or look for the channel in the trusted list below.</p>
+                <p>To add whole channels you need a free <a href={API_KEY_HELP} target="_blank" rel="noreferrer">key from Google</a>, pasted in <a href="#/parent/settings">Settings</a>.</p>
+              </>
             )}
           </div>
         )}
         {added && (
           <div className="notice notice-ok" role="status">
-            <p>Added “{cleanedLabel(added)}”.</p>
-            {addedShorts && <p>Shorts are now on for the children you picked. They will find them in the Shorts tab.</p>}
-            <p><a href="#/parent/library">See the library</a> or paste another link.</p>
+            <p>Added “{cleanedLabel(added.title)}”.</p>
+            {added.shorts && <p>Shorts are now on for the children you picked. They will find them in the Shorts tab.</p>}
+            <p><a href="#/parent/library">See the library</a> or add another.</p>
           </div>
         )}
       </section>
 
-      {preview && (
-        <section className="card form preview" aria-label="Preview">
-          <h2 className="section-title">Preview</h2>
+      {preview && v && (
+        <section className="card form preview" aria-label="Preview" ref={previewBox}>
           <div className="preview-card">
-            {preview.kind === 'video' ? <img className="preview-thumb" src={thumbUrl(preview.id)} alt="" /> : preview.info.thumbUrl ? <img className="preview-thumb round" src={preview.info.thumbUrl} alt="" /> : null}
+            <img className="preview-thumb" src={thumbUrl(v.id)} alt="" />
             <div className="grow">
-              {preview.kind === 'video' ? (
+              {preview.titleKnown ? (
                 <>
-                  <Field label="Title" hint={preview.fromOEmbed ? undefined : 'YouTube would not share the title from here. Type one so you can recognise it later.'}>
-                    <input className="input" aria-label="Title" value={preview.title} onChange={(e) => setPreview({ ...preview, title: e.target.value })} placeholder="Video title" />
-                  </Field>
-                  {preview.channel && <p className="muted">{preview.channel}{preview.handle ? ` · ${preview.handle}` : ''}</p>}
+                  <h2 className="source-title">{v.title}</h2>
+                  <p className="muted">{v.channel} · {v.short ? 'Short' : 'Long video'}</p>
                 </>
-              ) : (
-                <>
-                  <h3 className="source-title">{preview.info.title}</h3>
-                  <p className="muted">
-                    {preview.kind === 'channel' ? `Channel${preview.info.videoCount ? ` · ${preview.info.videoCount} videos` : ''}` : `Playlist${preview.info.itemCount ? ` · ${preview.info.itemCount} videos` : ''}`}
-                    . Up to the newest 150 are added.
-                  </p>
-                </>
-              )}
+              ) : titleField}
             </div>
           </div>
-
-          {playlistChoice && (
-            <Field label="This link has a playlist too">
-              <Segmented label="What to add" value={scope} onChange={setScope} options={[{ value: 'video', label: 'Just this video' }, { value: 'playlist', label: 'The whole playlist' }]} />
-              {scope === 'playlist' && !apiKey && <p className="hint">The whole playlist needs a YouTube Data API key (Settings).</p>}
-            </Field>
+          {!v.local && (
+            <details className="more">
+              <summary>Change the title or type</summary>
+              <div className="form">
+                {preview.titleKnown && titleField}
+                <Field label="Plays as" hint="Shorts go in the Shorts reel, long videos on the shelf.">
+                  <Segmented label="Long video or Short" value={v.short ? 'short' : 'long'} onChange={(k) => edit({ short: k === 'short' })} options={[{ value: 'long', label: 'Long video' }, { value: 'short', label: 'Short' }]} />
+                </Field>
+              </div>
+            </details>
           )}
-
-          {preview.kind === 'video' && scope === 'video' && (
-            <Field label="Plays as" hint="Shorts go in the Shorts reel, long videos on the shelf.">
-              <Segmented label="Long video or Short" value={kind} onChange={setKind} options={[{ value: 'long', label: 'Long video' }, { value: 'short', label: 'Short' }]} />
-            </Field>
-          )}
-          {preview.kind !== 'video' && (
-            <Field label="Take" hint="Shorts are videos up to 3 minutes.">
-              <Segmented label="What to take" value={preview.take} onChange={(t) => setPreview({ ...preview, take: t })} options={[{ value: 'long', label: 'Long videos' }, { value: 'short', label: 'Shorts' }, { value: 'both', label: 'Both' }]} />
-            </Field>
-          )}
-
-          {single && (
+          {state.profiles.length > 1 && (
             <Field label="Show to">
-              {state.profiles.length ? <ProfilePicks profiles={state.profiles} selected={profileIds} onChange={setProfileIds} /> : <p className="hint">Add a child first.</p>}
+              <ProfilePicks profiles={state.profiles} selected={profileIds} onChange={setProfileIds} />
             </Field>
           )}
-
           <div className="actions">
-            <button className="btn btn-primary" onClick={approve} disabled={busy || (single && profileIds.length === 0) || (scope === 'playlist' && !apiKey)}>
-              {busy ? (single ? 'Adding' : 'Loading videos') : single ? 'Approve and add' : 'Review videos'}
-            </button>
-            <button className="btn btn-quiet" onClick={() => setPreview(null)}>Cancel</button>
+            <button className="btn btn-primary" onClick={approve} disabled={profileIds.length === 0}><PlusIcon size={20} /> Approve and add</button>
+            {preview.playlistId && <button className="btn btn-secondary" onClick={() => void wholePlaylist(preview.playlistId as string)}>See the whole playlist</button>}
+            <button className="btn btn-quiet" onClick={reset}>Cancel</button>
           </div>
-          {single && profileIds.length === 0 && <p className="hint">Pick at least one child.</p>}
+          {profileIds.length === 0 && <p className="hint">Pick at least one child.</p>}
         </section>
       )}
-      <TrustedChannels />
+
+      {inApp() && !tv && (
+        <section className="card form">
+          <div className="row-between">
+            <div className="offline-text">
+              <h2 className="section-title">Videos that play offline</h2>
+              <p className="lead">Pick a video file you already have on this phone, like a family clip or a lesson you saved. Kidnook keeps its own copy, so it plays with no internet and uses no data. YouTube videos cannot be saved: YouTube does not allow it.</p>
+            </div>
+            <button className="btn btn-secondary" onClick={() => { patchNative({ mediaError: undefined }); pickMedia() }} disabled={mediaBusy}>
+              <PlusIcon size={20} /> {mediaBusy ? 'Copying' : 'Choose a video'}
+            </button>
+          </div>
+          {mediaError && <p className="notice notice-error" role="alert">{mediaError}</p>}
+        </section>
+      )}
+
+      {!tv && <TrustedChannels title="Or pick from trusted channels" />}
       {review && (
         <ReviewSheet
           title={review.title}
-          items={review.videos.map((v) => ({ id: v.id, title: v.title, short: v.short }))}
+          items={review.videos.map((x) => ({ id: x.id, title: x.title, short: x.short }))}
           profiles={state.profiles}
           onConfirm={confirmReview}
           onClose={() => setReview(null)}

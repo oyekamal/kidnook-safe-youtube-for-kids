@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseYouTubeLink } from './urlParser'
+import { findLinks, parseYouTubeLink } from './urlParser'
 
 const ID = 'dQw4w9WgXcQ'
 const UC = 'UCX6OQ3DkcsbYNE6H8uQQuVA'
@@ -63,4 +63,15 @@ describe('parseYouTubeLink', () => {
       expect(() => parseYouTubeLink(s)).not.toThrow()
     }
   })
+})
+
+describe('findLinks', () => {
+  it('finds the link in a message shared from the YouTube app', () => {
+    expect(findLinks('Watch "Sharks" on YouTube\nhttps://youtu.be/dQw4w9WgXcQ?si=abc')).toEqual([{ type: 'video', id: 'dQw4w9WgXcQ', isShortLink: false, playlistId: undefined }])
+  })
+  it('takes several links once each and ignores ordinary words', () => {
+    expect(findLinks('information https://youtu.be/dQw4w9WgXcQ, https://www.youtube.com/watch?v=dQw4w9WgXcQ https://youtube.com/shorts/u5QHXd4up2Y').map((l) => l.type === 'video' && l.id)).toEqual(['dQw4w9WgXcQ', 'u5QHXd4up2Y'])
+  })
+  it('accepts a bare id on its own', () => expect(findLinks(' dQw4w9WgXcQ ')).toHaveLength(1))
+  it('finds nothing in other text', () => expect(findLinks('https://example.com hello')).toEqual([]))
 })

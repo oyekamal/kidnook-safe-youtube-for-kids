@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { verifyPin, type PinRecord } from '../lib/pin'
+import { isTv } from '../lib/native'
 import { useStore } from '../lib/store'
 import { LockIcon, ArrowLeftIcon } from './Icons'
 
@@ -12,7 +13,8 @@ const LOCK_SECONDS = 30
  * Step 2: the 4-digit PIN. It is a full page, never drawn over the player.
  */
 export function Gate({ pin, title, onUnlock, onCancel }: { pin: PinRecord; title: string; onUnlock: () => void; onCancel: () => void }) {
-  const [held, setHeld] = useState(false)
+  // A TV remote cannot always hold a button down, so there the PIN alone guards the door.
+  const [held, setHeld] = useState(isTv())
   return (
     <main className="gate">
       <div className="gate-card">

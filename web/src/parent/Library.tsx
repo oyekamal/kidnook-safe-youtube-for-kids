@@ -58,9 +58,9 @@ function SourceRow({ source }: { source: Source }) {
         <div className="grow">
           <h2 className="source-title">{cleanTitle(source.title || first?.title || 'Untitled')}</h2>
           <p className="muted">
-            {TYPE_LABEL[source.type]}
+            {single && first.local ? 'Saved on this phone, plays offline' : TYPE_LABEL[source.type]}
             {source.type !== 'video' && ` · ${videos.length} ${videos.length === 1 ? 'video' : 'videos'}${shorts ? `, ${shorts} Shorts` : ''}`}
-            {single && first.channel && ` · ${first.channel}`}
+            {single && !first.local && first.channel && ` · ${first.channel}`}
             {stale && ' · needs refresh'}
           </p>
           {source.catalogHandle && <p className="vetted"><CheckIcon size={16} /> Vetted by Kidnook</p>}
@@ -83,7 +83,7 @@ function SourceRow({ source }: { source: Source }) {
           <span className="field-label">Shows for</span>
           {state.profiles.length === 0 ? <p className="hint">Add a child first.</p> : <ProfilePicks profiles={state.profiles} selected={source.profileIds} onChange={(ids) => setSourceProfiles(source.id, ids)} />}
         </div>
-        {single && (
+        {single && !first.local && (
           <div>
             <span className="field-label">Plays as</span>
             <Segmented label="Long video or Short" value={videoIsShort(first) ? 'short' : 'long'} onChange={(k) => setVideoKind(first.id, k)} options={[{ value: 'long', label: 'Long video' }, { value: 'short', label: 'Short' }]} />

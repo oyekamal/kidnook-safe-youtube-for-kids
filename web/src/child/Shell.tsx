@@ -10,6 +10,8 @@ export type Section = 'home' | 'shorts' | 'channel' | 'watch'
 
 interface Props {
   profile: Profile
+  /** There is more than one child, so the picture leads to the PIN and then the picker. */
+  canSwitch: boolean
   section: Section
   channels: ChannelEntry[]
   hasShorts: boolean
@@ -19,7 +21,7 @@ interface Props {
 }
 
 /** The child-side frame: top bar, side rail on wide screens, tab bar on phones. */
-export function ChildShell({ profile, section, channels, hasShorts, activeChannel, query = '', children }: Props) {
+export function ChildShell({ profile, canSwitch, section, channels, hasShorts, activeChannel, query = '', children }: Props) {
   const pid = profile.id
   const wide = section === 'watch' || section === 'shorts'
   return (
@@ -47,9 +49,13 @@ export function ChildShell({ profile, section, channels, hasShorts, activeChanne
             <LockIcon size={20} />
             <span>Grown-ups</span>
           </a>
-          <a className="topbar-profile" href="#/" aria-label={`${profile.name} is watching. Switch child`}>
-            <ProfileAvatar name={profile.name} color={profile.color} size={40} />
-          </a>
+          {canSwitch ? (
+            <a className="topbar-profile" href={`#/gate/switch/${pid}`} aria-label={`${profile.name} is watching. Switch child, for grown-ups`}>
+              <ProfileAvatar name={profile.name} color={profile.color} size={40} />
+            </a>
+          ) : (
+            <span className="topbar-profile"><ProfileAvatar name={profile.name} color={profile.color} size={40} /></span>
+          )}
         </div>
       </header>
 

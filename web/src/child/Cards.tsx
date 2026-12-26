@@ -1,6 +1,7 @@
 import { ChannelAvatar } from '../ui/Avatar'
 import { formatDuration, cleanTitle } from '../lib/format'
 import { thumbUrl } from '../lib/youtube'
+import { watchPath } from '../lib/router'
 import type { Video } from '../lib/types'
 
 export function VideoCard({ video, pid, compact = false }: { video: Video; pid: string; compact?: boolean }) {
@@ -8,7 +9,7 @@ export function VideoCard({ video, pid, compact = false }: { video: Video; pid: 
   const title = cleanTitle(video.title)
   return (
     <article className={compact ? 'vcard vcard-compact' : 'vcard'}>
-      <a className="vcard-thumb" href={`#/c/${pid}/watch/${video.id}`} aria-label={title}>
+      <a className="vcard-thumb" href={`#${watchPath(pid, video.id)}`} aria-label={title}>
         <img src={thumbUrl(video.id)} alt="" loading="lazy" />
         {dur && <span className="dur">{dur}</span>}
       </a>
@@ -20,7 +21,7 @@ export function VideoCard({ video, pid, compact = false }: { video: Video; pid: 
         )}
         <div className="vcard-text">
           <h3 className="vcard-title">
-            <a href={`#/c/${pid}/watch/${video.id}`}>{title}</a>
+            <a href={`#${watchPath(pid, video.id)}`}>{title}</a>
           </h3>
           <a className="vcard-channel" href={`#/c/${pid}/channel/${encodeURIComponent(video.channelKey)}`}>
             {video.channel}

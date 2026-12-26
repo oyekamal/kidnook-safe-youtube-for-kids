@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
-import { YouTubePlayer } from '../ui/YouTubePlayer'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { LocalPlayer } from './LocalPlayer'
+import { YouTubePlayer, type PlayerHandle } from '../ui/YouTubePlayer'
 import { ChannelAvatar } from '../ui/Avatar'
 import { ReplayIcon, ArrowLeftIcon, FlagIcon } from '../ui/Icons'
 import { FavButton } from './FavButton'
@@ -8,17 +9,22 @@ import { EmptyShelf } from './Home'
 import { usePlaytime } from '../lib/usePlaytime'
 import { useStore } from '../lib/store'
 import { cleanTitle, formatDuration, shortDate } from '../lib/format'
-import { go } from '../lib/router'
+import { go, watchPath } from '../lib/router'
+import { isTv, useNative } from '../lib/native'
 import type { Profile, Video } from '../lib/types'
 
 const COUNTDOWN = 5
 
-export function Watch({ profile, video, long }: { profile: Profile; video?: Video; long: Video[] }) {
+export function Watch({ profile, video, long, full: wantFull }: { profile: Profile; video?: Video; long: Video[]; full: boolean }) {
   const { state, setVideoDuration } = useStore()
   const track = usePlaytime(profile.id)
   const [ended, setEnded] = useState(false)
   const [round, setRound] = useState(0) // bumped by "Watch again" to remount the player
   const [blocked, setBlocked] = useState(false)
+  const { tv } = useNative()
+  const full = tv && wantFull
+  const handle = useRef<PlayerHandle | null>(null)
+  const playing = useRef(false)
 
   useEffect(() => {
     setEnded(false)
@@ -26,6 +32,26 @@ export function Watch({ profile, video, long }: { profile: Profile; video?: Vide
     setRound(0)
     window.scrollTo(0, 0) // a video picked from "More from your shelf" must start in view
   }, [video?.id])
+
+  // The TV remote while the video fills the screen: OK pauses, left and right skip. Back leaves (it is a normal page step).
+  useEffect(() => {
+    if (!tv) return
+    const onKey = (e: KeyboardEvent) => {
+      const h = handle.current
+      if (!h || ended || blocked) return
+      const toggle = () => (playing.current ? h.pause() : h.play())
+      if (e.key === 'MediaPlayPause') toggle()
+      else if (!full || e.repeat) return
+      else if (e.key === 'Enter' || e.key === ' ') toggle()
+      else if (e.key === 'ArrowLeft') h.seekBy(-10)
+      else if (e.key === 'ArrowRight') h.seekBy(10)
+      else return
+      e.preventDefault()
+      e.stopPropagation()
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [tv, full, ended, blocked])
 
   const upNext = useMemo(() => {
     if (!video) return []
@@ -35,15 +61,16 @@ export function Watch({ profile, video, long }: { profile: Profile; video?: Vide
 
   if (!video) return <EmptyShelf pid={profile.id} title="That video is not on your shelf" text="Go back home to pick something to watch." />
   const next = upNext[0]
+  const Player = video.local ? LocalPlayer : YouTubePlayer
   const addedAt = Math.min(...state.sources.filter((x) => x.profileIds.includes(profile.id) && x.videoIds.includes(video.id)).map((x) => x.addedAt))
   const added = Number.isFinite(addedAt) ? shortDate(addedAt) : ''
 
   return (
     <div className="watch">
       <section className="watch-main" aria-label="Video">
-        <div className={blocked || ended ? 'stage has-panel' : 'stage'}>
+        <div className={`stage${blocked || ended ? ' has-panel' : ''}${full ? ' full' : ''}`}>
           {blocked ? (
-            <StagePanel title="This one can’t play here" text="The video’s owner does not allow it outside YouTube.">
+            <StagePanel title="This one can’t play here" text={video.local ? 'This phone cannot play this kind of file.' : 'The video’s owner does not allow it outside YouTube.'}>
               <a className="btn btn-primary" href={`#/c/${profile.id}`}>Pick another</a>
             </StagePanel>
           ) : ended ? (
@@ -56,16 +83,25 @@ export function Watch({ profile, video, long }: { profile: Profile; video?: Vide
               }}
             />
           ) : (
-            <YouTubePlayer
+            <Player
               key={`${video.id}:${round}`}
               videoId={video.id}
-              onState={(_, playing) => track(playing)}
+              handleRef={handle}
+              onState={(_, p) => { playing.current = p; track(p) }}
               onEnded={() => setEnded(true)}
               onError={(code) => (code === 101 || code === 150 || code === 100 || code === 5 ? setBlocked(true) : undefined)}
               onDuration={(d) => setVideoDuration(video.id, d)}
             />
           )}
         </div>
+        {tv && !blocked && !ended && (
+          <div className="tv-controls" role="group" aria-label="Video controls">
+            <button className="btn btn-primary" onClick={() => go(`/c/${profile.id}/watch/${video.id}?full=1`)}>Full screen</button>
+            <button className="btn btn-secondary" onClick={() => (playing.current ? handle.current?.pause() : handle.current?.play())}>Play or pause</button>
+            <button className="btn btn-secondary" onClick={() => handle.current?.seekBy(-10)}>Back 10 s</button>
+            <button className="btn btn-secondary" onClick={() => handle.current?.seekBy(10)}>Forward 10 s</button>
+          </div>
+        )}
         <h1 className="watch-title">{cleanTitle(video.title)}</h1>
         <div className="watch-bar">
           <a className="watch-channel" href={`#/c/${profile.id}/channel/${encodeURIComponent(video.channelKey)}`}>
@@ -117,7 +153,7 @@ function EndPanel({ pid, next, onAgain }: { pid: string; next?: Video; onAgain: 
   useEffect(() => {
     if (!next || stopped) return
     if (left <= 0) {
-      go(`/c/${pid}/watch/${next.id}`)
+      go(watchPath(pid, next.id), isTv())
       return
     }
     const t = setTimeout(() => setLeft((l) => l - 1), 1000)

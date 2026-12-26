@@ -9,7 +9,9 @@ import { parseIsoDuration } from './shortsClassifier'
 import type { ParsedLink } from './urlParser'
 import type { Video } from './types'
 
-export const thumbUrl = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+/** Files the parent picked have ids starting `local-`; the app serves them and their picture from /media/. */
+export const mediaUrl = (id: string) => `/media/${id}`
+export const thumbUrl = (id: string) => (id.startsWith('local-') ? `${mediaUrl(id)}.jpg` : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`)
 export const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`
 export const API_KEY_HELP = 'https://developers.google.com/youtube/v3/getting-started'
 
@@ -17,17 +19,24 @@ export interface OEmbedInfo {
   title: string
   channel: string
   handle?: string
+  /** Taller than wide. YouTube answers this truthfully only for a /shorts/ address, so ask with `short`. */
+  portrait: boolean
 }
 
 export async function fetchOEmbed(id: string, short: boolean, f: typeof fetch = fetch): Promise<OEmbedInfo | null> {
-  const target = short ? `https://www.youtube.com/shorts/${id}` : watchUrl(id)
+  return oembed(short ? `https://www.youtube.com/shorts/${id}` : watchUrl(id), f)
+}
+
+export const fetchPlaylistTitle = async (id: string) => (await oembed(`https://www.youtube.com/playlist?list=${id}`))?.title
+
+async function oembed(target: string, f: typeof fetch = fetch): Promise<OEmbedInfo | null> {
   try {
     const res = await f(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(target)}`)
     if (!res.ok) return null
-    const d = (await res.json()) as { title?: string; author_name?: string; author_url?: string }
+    const d = (await res.json()) as { title?: string; author_name?: string; author_url?: string; width?: number; height?: number }
     if (!d.title) return null
     const handle = d.author_url?.split('/').filter(Boolean).pop()
-    return { title: d.title, channel: d.author_name ?? 'Unknown channel', handle: handle?.startsWith('@') ? handle : undefined }
+    return { title: d.title, channel: d.author_name ?? 'Unknown channel', handle: handle?.startsWith('@') ? handle : undefined, portrait: (d.height ?? 0) > (d.width ?? 0) }
   } catch {
     return null
   }

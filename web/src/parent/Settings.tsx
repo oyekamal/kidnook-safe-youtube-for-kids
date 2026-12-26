@@ -3,10 +3,11 @@ import { useStore } from '../lib/store'
 import { API_KEY_HELP } from '../lib/youtube'
 import { PinPad } from '../ui/Gate'
 import { Field, Segmented, Toggle } from './widgets'
-import { inApp, pinningOn, setPinning } from '../lib/native'
+import { inApp, pinningOn, setPinning, useNative } from '../lib/native'
 
 export function Settings() {
   const { state, apiKey, setApiKey, setTheme, setPin, resetAll } = useStore()
+  const { tv } = useNative()
   const [key, setKey] = useState(apiKey)
   const [show, setShow] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -33,10 +34,11 @@ export function Settings() {
         )}
       </section>
 
-      {inApp() && (
+      {inApp() && !tv && (
         <section className="card form">
           <h2 className="section-title">Screen pinning</h2>
-          <p className="lead">While a child watches, Kidnook pins the screen so they cannot leave the app. To leave, tap Grown-ups and enter your PIN. Or hold Back and Overview (the square or three-line button) together.</p>
+          <p className="lead">While a child watches, Kidnook pins the screen so they cannot wander into other apps. To leave, open Grown-ups and tap “Unpin the screen”.</p>
+          <p className="lead">If your phone has a screen lock, Android locks it each time you unpin. To stop that, open your phone’s settings, search for “pin”, and turn off “Ask for PIN before unpinning”. Or turn pinning off here.</p>
           <Toggle label="Pin the screen while children watch" checked={pinned} onChange={(v) => { setPinned(v); setPinning(v) }} />
         </section>
       )}
@@ -44,7 +46,7 @@ export function Settings() {
       <section className="card form">
         <h2 className="section-title">YouTube Data API key</h2>
         <p className="lead">
-          Needed only to add channels and playlists. Single videos, Shorts and the sample videos work without it. The key is saved on this device only and is never sent anywhere except to Google’s YouTube API. <a href={API_KEY_HELP} target="_blank" rel="noreferrer">How to get a key</a>.
+          Optional. Videos, Shorts and playlists work without it. You need it only to add a whole channel by its @name. The key is saved on this device only and is never sent anywhere except to Google’s YouTube API. <a href={API_KEY_HELP} target="_blank" rel="noreferrer">How to get a key</a>.
         </p>
         <Field label="API key">
           <form className="inline" onSubmit={(e) => { e.preventDefault(); setApiKey(key); setSaved(true) }}>
@@ -59,7 +61,7 @@ export function Settings() {
       <section className="card form">
         <h2 className="section-title">Look</h2>
         <Field label="Theme">
-          <Segmented label="Theme" value={state.settings.theme} onChange={setTheme} options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
+          <Segmented label="Theme" value={state.settings.theme} onChange={setTheme} options={[{ value: 'system', label: tv ? 'Same as TV' : 'Same as phone' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
         </Field>
       </section>
 

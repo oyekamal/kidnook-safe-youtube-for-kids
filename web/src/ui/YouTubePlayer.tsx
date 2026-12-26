@@ -5,17 +5,23 @@ interface YTPlayer {
   destroy(): void
   getDuration(): number
   playVideo(): void
+  pauseVideo(): void
+  seekTo(sec: number, allowSeekAhead: boolean): void
+  getCurrentTime(): number
+  getPlaylist(): string[] | null
   mute(): void
   unMute(): void
   isMuted(): boolean
 }
 
-/** What a parent may do to the player: sound only. Nothing is drawn on it. */
+/** Controls that live outside the player (sound, and the TV remote). Nothing is drawn on it. */
 export interface PlayerHandle {
   mute(): void
   unMute(): void
   isMuted(): boolean
   play(): void
+  pause(): void
+  seekBy(sec: number): void
 }
 interface YTEvent {
   data: number
@@ -55,6 +61,45 @@ function loadApi(): Promise<YTNamespace> {
     document.head.appendChild(s)
   })
   return apiPromise
+}
+
+/**
+ * The video ids of a public or unlisted playlist, from the official player itself, so no API key is needed.
+ * The player is only cued, never played. YouTube gives up to 200 ids.
+ */
+export async function playlistIds(list: string): Promise<string[]> {
+  const YT = await loadApi()
+  const host = document.createElement('div')
+  host.className = 'list-reader'
+  const mount = document.createElement('div')
+  host.appendChild(mount)
+  document.body.appendChild(host)
+  let player: YTPlayer | undefined
+  let timer = 0
+  try {
+    return await new Promise<string[]>((resolve) => {
+      const giveUp = Date.now() + 15000
+      player = new YT.Player(mount, {
+        host: 'https://www.youtube-nocookie.com',
+        width: '200',
+        height: '200',
+        playerVars: { listType: 'playlist', list, origin: window.location.origin },
+      })
+      timer = window.setInterval(() => {
+        const ids = player?.getPlaylist?.()
+        if (ids?.length) resolve(ids)
+        else if (Date.now() > giveUp) resolve([])
+      }, 200)
+    })
+  } finally {
+    window.clearInterval(timer)
+    try {
+      player?.destroy()
+    } catch {
+      /* already gone */
+    }
+    host.remove()
+  }
 }
 
 export interface PlayerProps {
@@ -112,7 +157,7 @@ export function YouTubePlayer({ videoId, autoplay = true, muted = false, onState
           },
           events: {
             onReady: (e: YTEvent) => {
-              if (handleRef) handleRef.current = { mute: () => e.target.mute(), unMute: () => e.target.unMute(), isMuted: () => e.target.isMuted(), play: () => e.target.playVideo() }
+              if (handleRef) handleRef.current = { mute: () => e.target.mute(), unMute: () => e.target.unMute(), isMuted: () => e.target.isMuted(), play: () => e.target.playVideo(), pause: () => e.target.pauseVideo(), seekBy: (s) => e.target.seekTo(Math.max(0, e.target.getCurrentTime() + s), true) }
               const d = e.target.getDuration()
               if (d > 0) cb.current.onDuration?.(d)
             },

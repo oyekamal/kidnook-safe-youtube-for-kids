@@ -5,12 +5,13 @@ import { isShort } from './shortsClassifier'
 import { purgeExpired } from './freshness'
 import { demoVideos, DEMO_SHORT_IDS } from './demo'
 import { addCatalogChannel, starterChannels, type CatalogChannel } from './catalog'
-import { MAX_PROFILES, type AgeBand, type AppState, type Profile, type Source, type Video } from './types'
+import { clearMedia, deleteMedia, tellTheme, useNative } from './native'
+import { MAX_PROFILES, type AgeBand, type AppState, type Profile, type Source, type Theme, type Video } from './types'
 
 const KEY = 'kidnook.v1'
 const API_KEY_STORAGE = 'kidnook.apiKey'
 
-const EMPTY: AppState = { version: 1, profiles: [], sources: [], videos: {}, usage: {}, settings: { theme: 'light' } }
+const EMPTY: AppState = { version: 1, profiles: [], sources: [], videos: {}, usage: {}, settings: { theme: 'system' } }
 
 function load(): AppState {
   try {
@@ -57,7 +58,7 @@ interface Store {
   addPlayedSeconds(profileId: string, sec: number): void
   addBonusMinutes(profileId: string, minutes: number): void
   toggleFavourite(profileId: string, videoId: string): void
-  setTheme(theme: 'light' | 'dark'): void
+  setTheme(theme: Theme): void
   loadDemo(): void
   /** Adds catalog channels (their verified example videos) for these children. Returns nothing; a no-op for ones already there. */
   addCatalogChannels(channels: CatalogChannel[], profileIds: string[], ids?: Record<string, string>, videoIds?: string[]): void
@@ -81,9 +82,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, [state])
 
+  const phoneDark = useNative().dark
   useEffect(() => {
-    document.documentElement.dataset.theme = state.settings.theme
-  }, [state.settings.theme])
+    const query = window.matchMedia('(prefers-color-scheme: dark)')
+    const apply = () => {
+      const { theme } = state.settings
+      const dark = theme === 'system' ? (phoneDark ?? query.matches) : theme === 'dark'
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      tellTheme(dark)
+    }
+    apply()
+    query.addEventListener('change', apply)
+    return () => query.removeEventListener('change', apply)
+  }, [state.settings, phoneDark])
 
   const update = useCallback((fn: (s: AppState) => AppState) => setState(fn), [])
 
@@ -130,13 +141,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           return { ...s, profiles, videos: vids, sources: [...s.sources, { ...source, id: uid(), addedAt: Date.now() }] }
         })
       },
-      removeSource: (id) =>
+      removeSource: (id) => {
+        state.sources.find((x) => x.id === id)?.videoIds.filter((v) => state.videos[v]?.local).forEach(deleteMedia)
         update((s) => {
           const sources = s.sources.filter((x) => x.id !== id)
           const used = new Set(sources.flatMap((x) => x.videoIds))
           const videos = Object.fromEntries(Object.entries(s.videos).filter(([vid]) => used.has(vid)))
           return { ...s, sources, videos }
-        }),
+        })
+      },
       setSourceProfiles: (id, profileIds) => update((s) => ({ ...s, sources: s.sources.map((x) => (x.id === id ? { ...x, profileIds } : x)) })),
       updateSource: (id, patch) => update((s) => ({ ...s, sources: s.sources.map((x) => (x.id === id ? { ...x, ...patch } : x)) })),
       setVideoKind: (videoId, kind) => update((s) => ({ ...s, videos: { ...s.videos, [videoId]: { ...s.videos[videoId], kindOverride: kind } } })),
@@ -184,6 +197,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       },
       resetAll() {
         localStorage.removeItem(KEY)
+        clearMedia()
         setState(EMPTY)
       },
       videosFor(profileId) {

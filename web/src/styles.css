@@ -25,6 +25,10 @@
   --ok: #0f6b36;
   --ok-tint: #e5f4ea;
   --scrim: rgb(20 26 40 / 0.78);
+  /* soft brand fields behind --text: greeting, page hero, topic chips */
+  --tint-indigo: #e6e4ff;
+  --tint-mint: #d9f7ef;
+  --tint-amber: #ffefc9;
 
   /* spacing */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px;
@@ -62,6 +66,9 @@
   --danger-tint: #3a1d25;
   --ok: #6fd69a;
   --ok-tint: #17301f;
+  --tint-indigo: #2a2760;
+  --tint-mint: #143d3a;
+  --tint-amber: #46350f;
   color-scheme: dark;
 }
 
@@ -353,7 +360,7 @@ button { cursor: pointer; }
 .source-thumb { width: 96px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-sm); flex: none; background: var(--surface-2); }
 .source-title { font-size: var(--fs-md); font-family: var(--font-ui); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .source-controls { display: flex; flex-wrap: wrap; gap: var(--s6); align-items: flex-start; }
-.source > .btn-quiet { justify-self: start; padding-inline: 0; }
+.source > .btn-quiet { justify-self: start; margin-inline-start: calc(var(--s3) * -1); padding-inline: var(--s3); }
 .confirm { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; font-size: var(--fs-sm); }
 .vlist { gap: 0; border-block-start: 1px solid var(--line); }
 .vrow { display: flex; align-items: center; gap: var(--s3); padding-block: var(--s2); border-block-end: 1px solid var(--line); flex-wrap: wrap; }
@@ -481,15 +488,15 @@ small { font-size: var(--fs-xs); }
 .bcard-name { font-size: var(--fs-md); }
 
 /* ---------- brand polish (round 1) ---------- */
-.welcome { display: flex; align-items: center; gap: var(--s4); margin-block-end: var(--s4); padding: var(--s2) var(--s5) var(--s2) var(--s3); border-radius: var(--r-lg); background: #e6e4ff; color: var(--ink); }
+.welcome { display: flex; align-items: center; gap: var(--s4); margin-block-end: var(--s4); padding: var(--s2) var(--s5) var(--s2) var(--s3); border-radius: var(--r-lg); background: var(--tint-indigo); color: var(--text); }
 .welcome img { width: 72px; height: 72px; object-fit: contain; flex: none; }
 .welcome-title { font-family: var(--font-head); font-weight: 600; font-size: var(--fs-xl); line-height: 1.2; }
 .welcome-sub { color: var(--text-2); font-size: var(--fs-sm); }
-.chips .chip:not(.active):nth-child(3n+1) { background: #e6e4ff; }
-.chips .chip:not(.active):nth-child(3n+2) { background: #d9f7ef; }
-.chips .chip:not(.active):nth-child(3n) { background: #ffefc9; }
+.chips .chip:not(.active):nth-child(3n+1) { background: var(--tint-indigo); }
+.chips .chip:not(.active):nth-child(3n+2) { background: var(--tint-mint); }
+.chips .chip:not(.active):nth-child(3n) { background: var(--tint-amber); }
 .chips .chip:not(.active):hover { filter: brightness(0.96); }
-.page-hero { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s3) var(--s6); border-radius: var(--r-lg); background: #e6e4ff; color: var(--ink); }
+.page-hero { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s3) var(--s6); border-radius: var(--r-lg); background: var(--tint-indigo); color: var(--text); }
 .page-hero h1 { font-size: var(--fs-xl); }
 .page-hero p { color: var(--text-2); font-size: var(--fs-sm); max-width: 44ch; }
 .page-hero img { width: 96px; height: 96px; object-fit: contain; flex: none; }
@@ -532,3 +539,44 @@ small { font-size: var(--fs-xs); }
 }
 .kid-head .muted { font-size: var(--fs-sm); }
 .watch-actions .btn-quiet { padding-inline: var(--s3); }
+
+/* A video row in an opened channel: on phones the Long or Short choice sits under the title, so the title keeps its width */
+.vrow { flex-wrap: nowrap; }
+.vrow img { flex: none; }
+@media (max-width: 639px) {
+  .vrow { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: start; padding-block: var(--s3); }
+  .vrow .seg { grid-column: 2; justify-self: start; }
+}
+
+/* Add videos */
+.howto { display: grid; gap: var(--s2); font-size: var(--fs-md); }
+.howto li { display: flex; align-items: center; gap: var(--s3); }
+.howto .step-n { flex: none; background: var(--blue-tint); border-color: transparent; color: var(--blue-dark); }
+.more summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); font-weight: 500; cursor: pointer; }
+.more .form { padding-block-start: var(--s3); }
+.offline-text { flex: 1 1 320px; display: grid; gap: var(--s1); }
+.list-reader { position: fixed; inset-inline-start: -400px; inset-block-start: 0; width: 200px; height: 200px; }
+.pinned { justify-items: start; gap: var(--s3); }
+.offline { margin-block-end: var(--s4); }
+video.player { background: #0b0f1a; object-fit: contain; }
+
+/* ---------- TV: read from the sofa, moved with a remote ----------
+   A 1080p TV gives a 960 x 540 page. TVs may cut off the outer 5%, so nothing important sits there. */
+.tv-controls { display: flex; flex-wrap: wrap; gap: var(--s2); padding-block-start: var(--s4); }
+.stage.full { position: fixed; inset: 0; z-index: 100; aspect-ratio: auto; border-radius: 0; }
+:root[data-tv] .topbar { padding-inline: 48px; padding-block-start: 12px; height: calc(var(--topbar) + 12px); }
+:root[data-tv] .shell { grid-template-rows: calc(var(--topbar) + 12px) 1fr; }
+:root[data-tv] .content { padding-inline: 48px; padding-block-end: 48px; }
+:root[data-tv] .shell[data-section='shorts'] .content { padding: 0 48px 27px; }
+:root[data-tv] .reel { --slide: calc(100dvh - var(--topbar) - 39px); }
+:root[data-tv] .tabbar { display: none; }
+:root[data-tv] .chips { margin-inline: -48px; padding-inline: 48px; padding-block-start: var(--s2); }
+:root[data-tv] .welcome img { width: 48px; height: 48px; }
+:root[data-tv] :is(.brandbar, .ptop, .ptabs, .pmain) { padding-inline: 48px; }
+:root[data-tv] :is(.brandbar, .ptop) { padding-block-start: 27px; }
+:root[data-tv] .gate { padding-block: 27px; }
+:root[data-tv] .watch { grid-template-columns: minmax(0, 1fr) 280px; }
+:root[data-tv] .watch .vcard-compact { grid-template-columns: minmax(0, 1fr); }
+:root[data-tv] :focus { outline: 4px solid var(--text); outline-offset: 3px; }
+:root[data-tv] .vcard-thumb:focus, :root[data-tv] .scard:focus .scard-thumb, :root[data-tv] .picker-item:focus { outline: 4px solid var(--blue); outline-offset: 4px; }
+:root[data-tv] .vcard-thumb:focus img { transform: scale(1.04); }

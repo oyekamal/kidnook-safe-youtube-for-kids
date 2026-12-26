@@ -32,6 +32,8 @@ export interface Video {
   kindOverride?: 'short' | 'long'
   /** When the metadata above was fetched. Used for the 30-day rule. */
   fetchedAt: number
+  /** A file the parent picked from the phone, not YouTube: no 30-day rule, plays offline. */
+  local?: boolean
   /** Metadata expired (older than 30 days) and was deleted; hidden until refreshed. */
   stale?: boolean
 }
@@ -56,8 +58,11 @@ export interface Source {
   categories?: string[]
 }
 
+/** `system` follows the phone. */
+export type Theme = 'system' | 'light' | 'dark'
+
 export interface Settings {
-  theme: 'light' | 'dark'
+  theme: Theme
 }
 
 export interface AppState {

@@ -5,8 +5,8 @@ export const DAY_MS = 86_400_000
 export const REFRESH_AFTER_MS = DAY_MS
 export const MAX_AGE_MS = 30 * DAY_MS
 
-export function isExpired(v: Pick<Video, 'fetchedAt'>, now: number): boolean {
-  return now - v.fetchedAt > MAX_AGE_MS
+export function isExpired(v: Pick<Video, 'fetchedAt' | 'local'>, now: number): boolean {
+  return !v.local && now - v.fetchedAt > MAX_AGE_MS
 }
 
 /** Deletes cached metadata older than 30 days. The video id stays (the parent gave it to us); the rest is wiped. */

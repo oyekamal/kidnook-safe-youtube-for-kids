@@ -4,6 +4,7 @@ import { ShortCard, VideoCard } from './Cards'
 import type { Profile, Video } from '../lib/types'
 import type { ChannelEntry } from './useLibrary'
 import { useRef } from 'react'
+import { useOnline } from '../lib/useOnline'
 import { CATALOG_CATEGORIES } from '../lib/catalog'
 
 const SHELF_AFTER = 4
@@ -55,8 +56,10 @@ export function Home({ profile, long, shorts, channels, catsOf, query }: { profi
   const favs = profile.favourites ?? []
   const myCats = CATALOG_CATEGORIES.filter((c) => [...long, ...shorts].some((v) => catsOf(v.id).includes(c.id)))
   const inChip = (v: Video) => (chip === 'all' ? true : chip === 'fav' ? favs.includes(v.id) : chip.startsWith('cat:') ? catsOf(v.id).includes(chip.slice(4)) : v.channelKey === chip)
-  const videos = long.filter((v) => inChip(v) && match(v))
-  const shortList = shorts.filter((v) => inChip(v) && match(v))
+  // With no internet only the parent's own files can play, so only they are shown.
+  const online = useOnline()
+  const videos = long.filter((v) => (online || v.local) && inChip(v) && match(v))
+  const shortList = online ? shorts.filter((v) => inChip(v) && match(v)) : []
 
   if (long.length === 0 && shorts.length === 0) {
     return <EmptyShelf pid={profile.id} title="Your shelf is empty" text="A grown-up chooses the videos that go here. Ask one to add some." />
@@ -95,8 +98,9 @@ export function Home({ profile, long, shorts, channels, catsOf, query }: { profi
           ))}
         </div>
       )}
+      {!online && <p className="notice notice-info offline" role="status">No internet right now. {videos.length ? 'These play without it.' : 'Your videos come back when it does.'}</p>}
       {q && <h1 className="page-title">Results for “{query}”</h1>}
-      {videos.length + shortList.length === 0 ? (
+      {videos.length + shortList.length === 0 ? online && (
         <p className="muted pad-top">Nothing on your shelf matches that.</p>
       ) : (
         <div className="grid">

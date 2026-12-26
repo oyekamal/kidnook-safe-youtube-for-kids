@@ -12,6 +12,10 @@ describe('30-day rule', () => {
     expect(out.videos.a).toMatchObject({ stale: true, title: '', channel: '' })
     expect(out.videos.b.title).toBe('New')
   })
+  it('never expires a file the parent picked', () => {
+    const s = base({ videos: { a: { id: 'local-a', title: 'Eid', channelKey: 'c', channel: 'Ours', fetchedAt: 0, short: false, local: true } } })
+    expect(purgeExpired(s, NOW)).toBe(s)
+  })
   it('returns the same object when nothing expired', () => {
     const s = base({ videos: { b: { id: 'b', title: 'New', channelKey: 'c', channel: 'Chan', fetchedAt: NOW, short: false } } })
     expect(purgeExpired(s, NOW)).toBe(s)

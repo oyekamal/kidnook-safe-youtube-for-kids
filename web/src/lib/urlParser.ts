@@ -23,6 +23,20 @@ function safeUrl(input: string): URL | null {
   }
 }
 
+/** Every different YouTube link in some text: a shared message, or several links pasted together. */
+export function findLinks(text: string): ParsedLink[] {
+  const seen = new Set<string>()
+  return text
+    .split(/[\s,<>"]+/)
+    .filter((w) => /[./]/.test(w) || text.trim() === w) // a bare 11-letter word inside a sentence is not a video id
+    .map(parseYouTubeLink)
+    .filter((l) => {
+      if (l.type === 'invalid') return false
+      const key = l.type === 'channel' ? `c:${l.value}` : l.id
+      return !seen.has(key) && !!seen.add(key)
+    })
+}
+
 export function parseYouTubeLink(input: string): ParsedLink {
   const text = (input ?? '').trim()
   if (ID_RE.test(text)) return { type: 'video', id: text, isShortLink: false }
