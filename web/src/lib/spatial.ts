@@ -52,6 +52,11 @@ function focusAfter(el: HTMLElement | null) {
 const videoHasKeys = () => !!document.querySelector('.stage.full:not(.has-panel)')
 
 export function startSpatialNavigation(): () => void {
+  let wantsKeyboard = false
+  // Opened when OK is let go: opened on the way down, the release would type the first letter on the keyboard.
+  const onKeyUp = (e: KeyboardEvent) => {
+    if (e.key === 'Enter' && wantsKeyboard) { wantsKeyboard = false; showKeyboard() }
+  }
   const onKey = (e: KeyboardEvent) => {
     if (videoHasKeys() || e.defaultPrevented) return
     const active = document.activeElement as HTMLElement | null
@@ -59,7 +64,7 @@ export function startSpatialNavigation(): () => void {
     const input = active instanceof HTMLInputElement && active.type !== 'checkbox' ? active : null
     if (e.key === 'Enter') {
       if (lost) { e.preventDefault(); focusFirst() }
-      else if (input && !e.repeat && !input.value) { e.preventDefault(); showKeyboard() }
+      else if (input && !e.repeat && !input.value) { e.preventDefault(); wantsKeyboard = true }
       return
     }
     if (!e.key.startsWith('Arrow')) return
@@ -85,10 +90,12 @@ export function startSpatialNavigation(): () => void {
   const watch = new MutationObserver(keepFocus)
   keepFocus()
   window.addEventListener('keydown', onKey)
+  window.addEventListener('keyup', onKeyUp)
   window.addEventListener('focusin', remember)
   watch.observe(document.body, { childList: true, subtree: true })
   return () => {
     window.removeEventListener('keydown', onKey)
+    window.removeEventListener('keyup', onKeyUp)
     window.removeEventListener('focusin', remember)
     watch.disconnect()
     cancelAnimationFrame(queued)
