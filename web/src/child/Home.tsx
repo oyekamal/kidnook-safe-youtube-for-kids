@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react'
-import { ChevronLeftIcon, ChevronRightIcon, ClipIcon } from '../ui/Icons'
+import { ChevronLeftIcon, ChevronRightIcon, ClipIcon, GameIcon } from '../ui/Icons'
 import { ShortCard, VideoCard } from './Cards'
 import type { Profile, Video } from '../lib/types'
 import type { ChannelEntry } from './useLibrary'
@@ -9,7 +9,13 @@ import { CATALOG_CATEGORIES } from '../lib/catalog'
 
 const SHELF_AFTER = 4
 
-export function EmptyShelf({ pid, title, text }: { pid: string; title: string; text: string }) {
+const PlayGame = ({ pid, className = 'btn btn-secondary' }: { pid: string; className?: string }) => (
+  <a className={className} href={`#/c/${pid}/games`}>
+    <GameIcon size={20} /> Play a game
+  </a>
+)
+
+export function EmptyShelf({ pid, title, text, games }: { pid: string; title: string; text: string; games?: boolean }) {
   return (
     <div className="empty">
       <img src="./mascot/waving.png" alt="" width={160} height={160} />
@@ -18,6 +24,7 @@ export function EmptyShelf({ pid, title, text }: { pid: string; title: string; t
       <a className="btn btn-primary" href={`#/gate/parent/${pid}`}>
         Ask a grown-up
       </a>
+      {games && <PlayGame pid={pid} />}
     </div>
   )
 }
@@ -56,13 +63,14 @@ export function Home({ profile, long, shorts, channels, catsOf, query }: { profi
   const favs = profile.favourites ?? []
   const myCats = CATALOG_CATEGORIES.filter((c) => [...long, ...shorts].some((v) => catsOf(v.id).includes(c.id)))
   const inChip = (v: Video) => (chip === 'all' ? true : chip === 'fav' ? favs.includes(v.id) : chip.startsWith('cat:') ? catsOf(v.id).includes(chip.slice(4)) : v.channelKey === chip)
+  const games = profile.games !== false
   // With no internet only the parent's own files can play, so only they are shown.
   const online = useOnline()
   const videos = long.filter((v) => (online || v.local) && inChip(v) && match(v))
   const shortList = online ? shorts.filter((v) => inChip(v) && match(v)) : []
 
   if (long.length === 0 && shorts.length === 0) {
-    return <EmptyShelf pid={profile.id} title="Your shelf is empty" text="A grown-up chooses the videos that go here. Ask one to add some." />
+    return <EmptyShelf pid={profile.id} title="Your shelf is empty" text="A grown-up chooses the videos that go here. Ask one to add some." games={games} />
   }
   return (
     <>
@@ -73,6 +81,7 @@ export function Home({ profile, long, shorts, channels, catsOf, query }: { profi
             <p className="welcome-title">Hi {profile.name}!</p>
             <p className="welcome-sub">What shall we watch?</p>
           </div>
+          {games && <PlayGame pid={profile.id} className="btn btn-primary welcome-play" />}
         </section>
       )}
       {!q && (channels.length > 1 || favs.length > 0 || myCats.length > 0) && (
@@ -98,7 +107,7 @@ export function Home({ profile, long, shorts, channels, catsOf, query }: { profi
           ))}
         </div>
       )}
-      {!online && <p className="notice notice-info offline" role="status">No internet right now. {videos.length ? 'These play without it.' : 'Your videos come back when it does.'}</p>}
+      {!online && <p className="notice notice-info offline" role="status">No internet right now. {videos.length ? 'These play without it.' : 'Your videos come back when it does.'}{games && ' The games work too.'}</p>}
       {q && <h1 className="page-title">Results for “{query}”</h1>}
       {videos.length + shortList.length === 0 ? online && (
         <p className="muted pad-top">Nothing on your shelf matches that.</p>

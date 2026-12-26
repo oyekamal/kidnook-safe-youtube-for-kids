@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react'
 import { Logo } from '../ui/Logo'
 import { ProfileAvatar, ChannelAvatar } from '../ui/Avatar'
-import { ClipIcon, HomeIcon, LockIcon, SearchIcon } from '../ui/Icons'
+import { ClipIcon, GameIcon, HomeIcon, LockIcon, SearchIcon } from '../ui/Icons'
 import { go } from '../lib/router'
 import type { Profile } from '../lib/types'
 import type { ChannelEntry } from './useLibrary'
 
-export type Section = 'home' | 'shorts' | 'channel' | 'watch'
+export type Section = 'home' | 'shorts' | 'channel' | 'watch' | 'games'
 
 interface Props {
   profile: Profile
@@ -69,6 +69,11 @@ export function ChildShell({ profile, canSwitch, section, channels, hasShorts, a
               <ClipIcon size={22} /> Shorts
             </a>
           )}
+          {profile.games !== false && (
+            <a href={`#/c/${pid}/games`} className={section === 'games' ? 'rail-item active' : 'rail-item'} aria-current={section === 'games' ? 'page' : undefined}>
+              <GameIcon size={22} /> Games
+            </a>
+          )}
           {channels.length > 0 && <h2 className="rail-head">Channels</h2>}
           {channels.map((c) => (
             <a key={c.key} href={`#/c/${pid}/channel/${encodeURIComponent(c.key)}`} className={activeChannel === c.key ? 'rail-item active' : 'rail-item'}>
@@ -92,6 +97,12 @@ export function ChildShell({ profile, canSwitch, section, channels, hasShorts, a
           <a href={`#/c/${pid}/shorts`} className={section === 'shorts' ? 'tab active' : 'tab'}>
             <ClipIcon size={24} />
             Shorts
+          </a>
+        )}
+        {profile.games !== false && (
+          <a href={`#/c/${pid}/games`} className={section === 'games' ? 'tab active' : 'tab'}>
+            <GameIcon size={24} />
+            Games
           </a>
         )}
         <a href={`#/gate/parent/${pid}`} className="tab">

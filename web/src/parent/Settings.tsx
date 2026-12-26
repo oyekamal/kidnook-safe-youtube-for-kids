@@ -70,6 +70,11 @@ export function Settings() {
         {changingPin ? <ChangePin onDone={async (p) => { if (p) await setPin(p); setChangingPin(false) }} /> : <button className="btn btn-secondary" onClick={() => setChangingPin(true)}>Change PIN</button>}
       </section>
 
+      <section className="card form">
+        <h2 className="section-title">Credits</h2>
+        <p className="lead">Phonics sounds are cut from the <a href="https://doi.org/10.7488/ds/2645" target="_blank" rel="noopener noreferrer">CSTR VCTK Corpus 0.92</a> (Yamagishi, Veaux and MacDonald, University of Edinburgh), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. We cut, lengthened and levelled them. Game pictures are Fluent Emoji by Microsoft, MIT. The spoken prompts are a computer voice made with Kokoro-82M, Apache 2.0.</p>
+      </section>
+
     </>
   )
 }

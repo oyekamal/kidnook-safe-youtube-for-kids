@@ -41,6 +41,7 @@ These are screenshots of the real web app. More, at phone and desktop sizes: [we
 | Shorts reel that swipes like YouTube Shorts (vertical snap, one Short at a time) and ends on a "That's all" card | |
 | Per-child daily time limit, "Time for a break" screen, +5 minutes behind the PIN | |
 | "All done" screen after each video; autoplay of the next approved video only if the parent turns it on | |
+| **Seven calm learning games**, with a sound-blending game: [docs/GAMES.md](docs/GAMES.md). No internet needed, no scores, no ads, a switch per child | |
 | Light and dark theme; everything stored in this browser only | |
 
 A web page cannot lock a child in the way an app can, so on the web a child can still leave the tab. The Android app will add screen pinning.
@@ -157,6 +158,9 @@ The roadmap is in [docs/PLAN.md](docs/PLAN.md#9-roadmap) (milestones M0 to v1.0,
 [MIT](LICENSE).
 
 ## Credits
+
+- Phonics sounds in the games: CSTR VCTK Corpus 0.92, CC BY 4.0 (`web/public/games/sounds/CREDITS.md`)
+- Game pictures: Fluent Emoji, Microsoft, MIT. Prompt voice: Kokoro-82M, Apache 2.0
 
 Kidnook grew out of Teemu Shelf, an open-source project started at [Taleemabad](https://taleemabad.com) (MIT). Nook is Kidnook's own mascot.
 

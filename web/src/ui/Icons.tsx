@@ -12,6 +12,7 @@ type P = { size?: number }
 
 export const HomeIcon = (p: P) => <Icon {...p}><path d="M4 11.2 12 4.5l8 6.7V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" /></Icon>
 export const ClipIcon = (p: P) => <Icon {...p}><rect x="7" y="3.5" width="10" height="17" rx="3" /><path d="m10.8 9.4 3.4 2.6-3.4 2.6z" /></Icon>
+export const GameIcon = (p: P) => <Icon {...p}><rect x="4" y="4" width="7" height="7" rx="2" /><circle cx="16.5" cy="7.5" r="3.5" /><path d="m7.5 13.5 3.8 6.5H3.7z" /><path d="M16.5 13.5v6.5M13.3 16.8h6.5" /></Icon>
 export const LockIcon = (p: P) => <Icon {...p}><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></Icon>
 export const SearchIcon = (p: P) => <Icon {...p}><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></Icon>
 export const PlusIcon = (p: P) => <Icon {...p}><path d="M12 5v14M5 12h14" /></Icon>

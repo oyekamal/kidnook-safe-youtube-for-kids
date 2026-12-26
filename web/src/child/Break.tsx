@@ -16,7 +16,7 @@ export function BreakScreen({ profile }: { profile: Profile }) {
           <img src="./mascot/waving.png" alt="" width={168} height={168} />
           <h1>Time for a break</h1>
           <p>
-            {profile.name}, you have watched your {mins} {mins === 1 ? 'minute' : 'minutes'} for today. Go play, draw or read, and come back tomorrow.
+            {profile.name}, you have used your {mins} {mins === 1 ? 'minute' : 'minutes'} for today. Go play, draw or read, and come back tomorrow.
           </p>
           <div className="stage-actions">
             <a className="btn btn-primary" href={`#/gate/bonus/${profile.id}`}>

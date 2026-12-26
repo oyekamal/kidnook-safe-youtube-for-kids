@@ -78,11 +78,12 @@ function KidCard({ p }: { p: Profile }) {
       <div className="settings-grid">
         <div className="row-between">
           <div>
-            <span className="field-label">Daily watch limit</span>
-            <p className="hint">Counts only while a video is playing.</p>
+            <span className="field-label">Daily limit</span>
+            <p className="hint">Counts while a video plays or a game is being played.</p>
           </div>
           <Stepper label="daily limit" value={p.dailyLimitMin} min={5} max={240} step={5} unit="min" onChange={(v) => updateProfile(p.id, { dailyLimitMin: v })} />
         </div>
+        <Toggle label="Games" hint="Seven calm learning games. They work without internet, and their time counts toward the limit." checked={p.games !== false} onChange={(v) => updateProfile(p.id, { games: v })} />
         <Toggle label="Shorts" hint="Short videos, shown in a swipe reel. Only Shorts you approved appear." checked={p.shortsEnabled} onChange={(v) => updateProfile(p.id, { shortsEnabled: v })} />
         {p.shortsEnabled && (
           <div className="row-between">

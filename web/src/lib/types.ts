@@ -15,6 +15,10 @@ export interface Profile {
   autoplayNext: boolean
   /** Video ids this child hearted. Local only: nothing is sent to YouTube. */
   favourites?: string[]
+  /** Learning games on or off. Missing means on. */
+  games?: boolean
+  /** How hard each game is for this child, 1 to 5. */
+  levels?: Record<string, number>
 }
 
 export interface Video {
