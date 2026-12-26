@@ -575,6 +575,11 @@ video.player { background: #0b0f1a; object-fit: contain; }
 :root[data-tv] :is(.brandbar, .ptop, .ptabs, .pmain) { padding-inline: 48px; }
 :root[data-tv] :is(.brandbar, .ptop) { padding-block-start: 27px; }
 :root[data-tv] .gate { padding-block: 27px; }
+/* The whole PIN page fits a 540 px high TV. */
+:root[data-tv] .setup { gap: var(--s4); padding-block: 27px; }
+:root[data-tv] .setup-card:has(.pad) { gap: var(--s2); padding-block: var(--s4); }
+:root[data-tv] .pad { gap: var(--s2); }
+:root[data-tv] .pad-key { height: 48px; }
 :root[data-tv] .watch { grid-template-columns: minmax(0, 1fr) 280px; }
 :root[data-tv] .watch .vcard-compact { grid-template-columns: minmax(0, 1fr); }
 :root[data-tv] :focus { outline: 4px solid var(--text); outline-offset: 3px; }

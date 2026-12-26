@@ -41,6 +41,13 @@ function focusFirst() {
   focusOn(controls(main ?? root)[0] ?? controls(root)[0])
 }
 
+/** A pressed button that is now disabled ("Add child") hands over to the next control, not to the top of the page. */
+function focusAfter(el: HTMLElement | null) {
+  const next = el?.isConnected ? controls(scope()).find((c) => el.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING) : undefined
+  if (next) focusOn(next)
+  else focusFirst()
+}
+
 /** True while the video fills the TV: the watch page handles every key then. */
 const videoHasKeys = () => !!document.querySelector('.stage.full:not(.has-panel)')
 
@@ -66,19 +73,23 @@ export function startSpatialNavigation(): () => void {
   }
   // A new screen, or a pressed button that went away, must never leave the remote with nothing selected.
   let queued = 0
+  let last: HTMLElement | null = null
+  const remember = (e: FocusEvent) => { last = e.target as HTMLElement }
   const keepFocus = () => {
     cancelAnimationFrame(queued)
     queued = requestAnimationFrame(() => {
       const a = document.activeElement
-      if (!videoHasKeys() && (!a || a === document.body || !scope().contains(a))) focusFirst()
+      if (!videoHasKeys() && (!a || a === document.body || !scope().contains(a))) focusAfter(last)
     })
   }
   const watch = new MutationObserver(keepFocus)
   keepFocus()
   window.addEventListener('keydown', onKey)
+  window.addEventListener('focusin', remember)
   watch.observe(document.body, { childList: true, subtree: true })
   return () => {
     window.removeEventListener('keydown', onKey)
+    window.removeEventListener('focusin', remember)
     watch.disconnect()
     cancelAnimationFrame(queued)
   }
